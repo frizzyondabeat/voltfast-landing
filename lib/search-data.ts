@@ -100,6 +100,22 @@ export const SEARCH_INDEX: SearchEntry[] = [
       'typescript tsconfig paths aliases @/components imports absolute paths resolve',
     href: '/docs/features#typescript-aliases',
   },
+  {
+    id: 'feat-filenames',
+    page: 'Features',
+    section: 'Filename Convention Enforcement',
+    keywords:
+      'fix-filenames rename file naming convention kebab-case camelCase PascalCase snake_case ts-morph import export require rewrite',
+    href: '/docs/features#fix-filenames',
+  },
+  {
+    id: 'feat-test',
+    page: 'Features',
+    section: 'Test Runner Scaffolding',
+    keywords:
+      'test vitest jest cypress scaffold runner config example package.json scripts testing',
+    href: '/docs/features#test-scaffolding',
+  },
 
   // Supported Stacks
   {

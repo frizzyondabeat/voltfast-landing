@@ -441,6 +441,47 @@ export default function DocsPage() {
                 </p>
               </div>
             </div>
+
+            {/* Feature 5 */}
+            <div
+              id="fix-filenames"
+              className="flex h-full flex-col gap-[24px] rounded-[16px] border border-white/5 bg-[#1c1b1b] p-[32px]"
+            >
+              <div className="flex size-[48px] items-center justify-center rounded-[8px] bg-[rgba(184,246,0,0.1)]">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    stroke="#B8F600"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="m15 5 4 4"
+                    stroke="#B8F600"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <div className="flex flex-col gap-[8px]">
+                <h4 className="text-[18px] leading-[28px] font-bold text-[#e5e2e1]">
+                  Filename Convention Enforcement
+                </h4>
+                <p className="text-[14px] leading-[22.75px] text-[#c3caac]">
+                  Renames every file to kebab-case, camelCase, PascalCase, or
+                  snake_case in one command, rewriting every import that
+                  pointed at the old name.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
       </ScrollReveal>

@@ -26,6 +26,8 @@ const TOC_BY_PATH: Record<string, TocItem[]> = {
     { name: 'Project Scaffolding', href: '/docs/features#project-scaffolding' },
     { name: 'Shadcn UI', href: '/docs/features#shadcn-ui' },
     { name: 'TypeScript Aliases', href: '/docs/features#typescript-aliases' },
+    { name: 'Filename Convention Enforcement', href: '/docs/features#fix-filenames' },
+    { name: 'Test Runner Scaffolding', href: '/docs/features#test-scaffolding' },
   ],
   '/docs/supported-stacks': [
     { name: 'Next.js 14+', href: '/docs/supported-stacks#next-js-14-' },

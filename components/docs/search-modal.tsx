@@ -236,6 +236,8 @@ export function SearchModal() {
                   'ESLint',
                   'Shadcn UI',
                   'TypeScript',
+                  'Filenames',
+                  'Testing',
                 ].map((hint) => (
                   <button
                     key={hint}

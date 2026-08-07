@@ -68,6 +68,14 @@ const faqJsonLd = {
         text: 'Voltfast automatically installs and configures: Tailwind CSS with PostCSS, ESLint with React and TypeScript rules, Prettier with Tailwind and import-sort plugins, Shadcn UI with Radix primitives, TypeScript tsconfig path aliases, and Vitest for testing.',
       },
     },
+    {
+      '@type': 'Question',
+      name: 'Can Voltfast rename my files to match a naming convention?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Run "npx @frizzyondabeat/volt-fast fix-filenames" to scan a project and rename every source file to kebab-case, camelCase, PascalCase, or snake_case, rewriting every import, export, and require that points at the renamed files. Next.js reserved filenames like page.tsx and layout.tsx are always left untouched, and .css/.scss files are always kebab-cased.',
+      },
+    },
   ],
 };
 

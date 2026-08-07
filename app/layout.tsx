@@ -47,6 +47,8 @@ export const metadata: Metadata = {
     'npx scaffold nextjs tailwind typescript',
     'developer CLI tool',
     'project scaffolding tool',
+    'file naming convention CLI',
+    'kebab-case camelCase rename CLI',
     'Voltfast',
   ],
   authors: [
@@ -122,6 +124,8 @@ const softwareAppJsonLd = {
     'TypeScript path aliases',
     'Next.js 14+ full scaffolding',
     'React Vite project scaffolding',
+    'Filename convention enforcement (kebab-case, camelCase, PascalCase, snake_case)',
+    'Test runner scaffolding (Vitest, Jest)',
   ],
 };
 

@@ -1,27 +1,35 @@
 import { ScrollReveal } from 'components/landing/scroll-reveal';
+import { CopyButton } from 'components/ui/copy-button';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Features — What Voltfast CLI Configures',
   description:
-    'Voltfast automatically configures Tailwind CSS, ESLint, Prettier, Shadcn UI, TypeScript path aliases & Vitest for Next.js and React projects in one command.',
+    'Voltfast automatically configures Tailwind CSS, ESLint, Prettier, Shadcn UI, TypeScript path aliases & Vitest for Next.js and React projects in one command, and can enforce a consistent filename convention across your codebase.',
   alternates: {
     canonical: '/docs/features',
   },
   openGraph: {
     title: 'Features — What Voltfast CLI Configures | Voltfast',
     description:
-      'Automatic Tailwind CSS, ESLint, Prettier, TypeScript aliases & Shadcn UI — all configured in one command.',
+      'Automatic Tailwind CSS, ESLint, Prettier, TypeScript aliases, Shadcn UI & filename convention enforcement — all in one command.',
     url: '/docs/features',
   },
   twitter: {
     title: 'Features — What Voltfast CLI Configures | Voltfast',
     description:
-      'Automatic Tailwind CSS, ESLint, Prettier, TypeScript aliases & Shadcn UI — all configured in one command.',
+      'Automatic Tailwind CSS, ESLint, Prettier, TypeScript aliases, Shadcn UI & filename convention enforcement — all in one command.',
   },
 };
 
-const FEATURES = [
+type Feature = {
+  id: string;
+  title: string;
+  description: string;
+  command?: string;
+};
+
+const FEATURES: Feature[] = [
   {
     id: 'automatic-tooling',
     title: 'Automatic Tooling',
@@ -58,6 +66,20 @@ const FEATURES = [
     description:
       'Updates tsconfig.json with sensible import aliases so you can import from @/components instead of ../../../../components across your entire project.',
   },
+  {
+    id: 'fix-filenames',
+    title: 'Filename Convention Enforcement',
+    description:
+      'Scans your source tree and renames every file to match kebab-case, camelCase, PascalCase, or snake_case, then rewrites every import, export, and require pointing at it via ts-morph. Next.js reserved filenames like page.tsx and layout.tsx are always left untouched, and CSS/SCSS files are always kebab-cased regardless of your chosen convention.',
+    command: 'fix-filenames',
+  },
+  {
+    id: 'test-scaffolding',
+    title: 'Test Runner Scaffolding',
+    description:
+      'Scaffolds a Vitest or Jest test runner for Next.js, Vite, or a generic project, following the official testing guide for your framework. Writes the runner config, an example test, and the package.json scripts in one command.',
+    command: 'test',
+  },
 ];
 
 export default function FeaturesPage() {
@@ -90,6 +112,20 @@ export default function FeaturesPage() {
                 <p className="text-[14px] leading-[22.75px] text-[#c3caac]">
                   {feature.description}
                 </p>
+                {feature.command && (
+                  <div className="mt-[8px] flex items-start justify-between gap-[12px] rounded-[6px] border border-white/5 bg-[#0e0e0e] py-[10px] pr-[10px] pl-[16px]">
+                    <code className="break-all font-mono text-[12px] leading-[18px] text-[#e5e2e1]">
+                      <span className="mr-[8px] text-[#b8f600]">$</span>
+                      npx @frizzyondabeat/volt-fast {feature.command}
+                    </code>
+                    <CopyButton
+                      className="shrink-0"
+                      npmCommand={`npx @frizzyondabeat/volt-fast ${feature.command}`}
+                      pnpmCommand={`pnpx @frizzyondabeat/volt-fast ${feature.command}`}
+                      bunCommand={`bunx @frizzyondabeat/volt-fast ${feature.command}`}
+                    />
+                  </div>
+                )}
               </div>
             ))}
           </div>
