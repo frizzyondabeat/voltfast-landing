@@ -43,7 +43,7 @@ const faqJsonLd = (pkg: string) => ({
       name: 'What frameworks does Voltfast support?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Voltfast supports Next.js, Vite (React), React Router and Remix v2, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid. Support beyond Next.js and Vite is in the v2 beta (npx @frizzyondabeat/volt-fast@beta setup). Other frameworks, like Qwik or Lit, get a safe framework-neutral setup.',
+        text: `Voltfast supports Next.js, Vite (React), React Router and Remix v2, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid. Run "npx ${pkg} setup" in any of them. Other frameworks, like Qwik or Lit, get a safe framework-neutral setup.`,
       },
     },
     {
@@ -75,7 +75,7 @@ const faqJsonLd = (pkg: string) => ({
       name: 'Can Voltfast rename my files to match a naming convention?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Run "npx @frizzyondabeat/volt-fast fix-filenames" to scan a project and rename every source file to kebab-case, camelCase, PascalCase, or snake_case, rewriting every import, export, and require that points at the renamed files. Files your framework needs by name, like Next.js page.tsx or SvelteKit +page.svelte, are never renamed, and alias imports and imports inside .vue, .svelte and .astro files are rewritten too.',
+        text: `Yes. Run "npx ${pkg} fix-filenames" to scan a project and rename every source file to kebab-case, camelCase, PascalCase, or snake_case, rewriting every import, export, and require that points at the renamed files. Files your framework needs by name, like Next.js page.tsx or SvelteKit +page.svelte, are never renamed, and alias imports and imports inside .vue, .svelte and .astro files are rewritten too.`,
       },
     },
     {
