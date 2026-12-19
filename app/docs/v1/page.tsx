@@ -6,12 +6,12 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Documentation (v1)',
   description:
-    'Voltfast v1.3 documentation: set up Tailwind CSS, ESLint, Prettier, Husky and shadcn/ui in Next.js and Vite projects with one command.',
+    'VoltFast v1.3 documentation: set up Tailwind CSS, ESLint, Prettier, Husky and shadcn/ui in Next.js and Vite projects with one command.',
   alternates: { canonical: '/docs/v1' },
   openGraph: {
-    title: 'Documentation (v1) | Voltfast',
+    title: 'Documentation (v1) | VoltFast',
     description:
-      'Voltfast v1.3 documentation: set up Tailwind CSS, ESLint, Prettier, Husky and shadcn/ui in Next.js and Vite projects with one command.',
+      'VoltFast v1.3 documentation: set up Tailwind CSS, ESLint, Prettier, Husky and shadcn/ui in Next.js and Vite projects with one command.',
     url: '/docs/v1',
   },
 };
@@ -35,7 +35,7 @@ export default function DocsPage() {
 
           <div className="flex w-full flex-col items-start">
             <h1 className="font-['Space_Grotesk'] text-[48px] leading-[1.1] font-bold tracking-[-3px] text-white md:text-[60px] md:leading-[60px]">
-              Voltfast <br className="hidden md:block" />
+              VoltFast <br className="hidden md:block" />
               <span className="text-[#b8f600]">Documentation</span>
             </h1>
           </div>
@@ -141,10 +141,10 @@ export default function DocsPage() {
 
               <div className="flex w-full flex-col items-start gap-[12px] pb-[32px]">
                 <h3 className="text-[20px] leading-[28px] font-bold text-[#e5e2e1]">
-                  Initialize Voltfast
+                  Initialize VoltFast
                 </h3>
                 <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                  Navigate into your project and run the Voltfast setup command
+                  Navigate into your project and run the VoltFast setup command
                   to configure Tailwind, animations, and essential utilities.
                 </p>
 
@@ -586,7 +586,7 @@ export default function DocsPage() {
 
           <div className="flex w-full max-w-[672px] flex-col items-start gap-[24px]">
             <p className="text-[16px] leading-[26px] text-[#c3caac]">
-              Voltfast is an open ecosystem. We welcome contributions to the
+              VoltFast is an open ecosystem. We welcome contributions to the
               core CLI, framework templates, and documentation.
             </p>
 

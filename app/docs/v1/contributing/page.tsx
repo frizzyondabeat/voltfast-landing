@@ -6,6 +6,6 @@ export { default } from '../../contributing/page';
 export const metadata: Metadata = {
   title: 'Contributing (v1)',
   description:
-    'Contribute to Voltfast: fork the repository, run the type check and tests with pnpm, and open a pull request.',
+    'Contribute to VoltFast: fork the repository, run the type check and tests with pnpm, and open a pull request.',
   alternates: { canonical: '/docs/contributing' },
 };

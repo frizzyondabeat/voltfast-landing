@@ -14,7 +14,7 @@ const SEQUENCE_STEPS = [
     number: '02',
     title: 'INJECT',
     description:
-      'Execute the Voltfast engine. We automatically install, configure, and wire up your entire developer toolchain in seconds.',
+      'Execute the VoltFast engine. We automatically install, configure, and wire up your entire developer toolchain in seconds.',
     command: 'pnpx {pkg} setup',
     highlight: false,
   },

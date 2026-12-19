@@ -10,8 +10,8 @@ export async function Footer() {
       <div className="border-border/40 grid w-full grid-cols-1 gap-12 border-x border-dashed px-8 py-[96px] md:grid-cols-4 md:px-[48px] dark:border-white/5">
         {/* Col 1 */}
         <div className="flex flex-col gap-[15px]">
-          <h3 className="font-space-grotesk text-foreground text-[18px] font-bold tracking-[-0.9px] uppercase dark:text-white">
-            Volt_Fast
+          <h3 className="font-space-grotesk text-foreground text-[18px] font-bold tracking-[-0.9px] dark:text-white">
+            Volt<span className="text-[#b8f600]">Fast</span>
           </h3>
           <div className="text-muted-foreground font-mono text-[10px] leading-[16.25px] tracking-[1px] uppercase dark:text-[#525252]">
             <p>High-Velocity Toolkit</p>
@@ -80,7 +80,7 @@ export async function Footer() {
         {/* Col 4 */}
         <div className="flex flex-col items-start gap-[8px] md:items-end md:justify-end">
           <div className="text-muted-foreground font-mono text-[10px] tracking-[1px] uppercase md:text-right dark:text-[#525252]">
-            © {currentYear} VoltFast.
+            © {currentYear} <span className="normal-case">VoltFast</span>.
           </div>
           <div className="text-muted-foreground/60 font-mono text-[10px] md:text-right dark:text-[#262626]">
             v{version}-LATEST

@@ -6,7 +6,7 @@ import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
 
 const DESCRIPTION =
-  'Voltfast CLI reference: setup, test, fix-filenames, scan-assets and doctor, plus --yes, --check and --json for CI, exit codes and the JSON report.';
+  'VoltFast CLI reference: setup, test, fix-filenames, scan-assets and doctor, plus --yes, --check and --json for CI, exit codes and the JSON report.';
 
 export const metadata: Metadata = {
   title: 'CLI Reference — Commands, CI Mode & Exit Codes',
@@ -15,12 +15,12 @@ export const metadata: Metadata = {
     canonical: '/docs/cli',
   },
   openGraph: {
-    title: 'CLI Reference | Voltfast',
+    title: 'CLI Reference | VoltFast',
     description: DESCRIPTION,
     url: '/docs/cli',
   },
   twitter: {
-    title: 'CLI Reference | Voltfast',
+    title: 'CLI Reference | VoltFast',
     description: DESCRIPTION,
   },
 };

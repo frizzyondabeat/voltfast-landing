@@ -3,22 +3,22 @@ import { ScrollReveal } from 'components/landing/scroll-reveal';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contributing to Voltfast CLI',
+  title: 'Contributing to VoltFast CLI',
   description:
-    'Contribute to Voltfast CLI — fork the repo, run the build, pass all tests, and submit a PR. All contributions welcome. Open source under MIT license.',
+    'Contribute to VoltFast CLI — fork the repo, run the build, pass all tests, and submit a PR. All contributions welcome. Open source under MIT license.',
   alternates: {
     canonical: '/docs/contributing',
   },
   openGraph: {
-    title: 'Contributing to Voltfast CLI | Voltfast',
+    title: 'Contributing to VoltFast CLI | VoltFast',
     description:
-      'Contribute to Voltfast CLI — fork the repo, run the build, pass all tests, and submit a PR.',
+      'Contribute to VoltFast CLI — fork the repo, run the build, pass all tests, and submit a PR.',
     url: '/docs/contributing',
   },
   twitter: {
-    title: 'Contributing to Voltfast CLI | Voltfast',
+    title: 'Contributing to VoltFast CLI | VoltFast',
     description:
-      'Contribute to Voltfast CLI — fork the repo, run the build, pass all tests, and submit a PR.',
+      'Contribute to VoltFast CLI — fork the repo, run the build, pass all tests, and submit a PR.',
   },
 };
 
@@ -36,7 +36,7 @@ export default function ContributingPage() {
 
           <div className="flex w-full max-w-[672px] flex-col items-start gap-[24px]">
             <p className="text-[16px] leading-[26px] text-[#c3caac]">
-              Voltfast is an open ecosystem. We welcome contributions to the
+              VoltFast is an open ecosystem. We welcome contributions to the
               core CLI, framework templates, and documentation. The project is
               open source under the MIT license.
             </p>

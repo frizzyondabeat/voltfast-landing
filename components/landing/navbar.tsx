@@ -23,7 +23,7 @@ export async function Navbar({ className }: { className?: string }) {
         <Link href={'/'} className="flex shrink-0 items-start gap-1">
           <Image
             src="/logo.svg"
-            alt="Volt Fast Logo"
+            alt="VoltFast logo"
             width={32}
             height={32}
             priority={true}

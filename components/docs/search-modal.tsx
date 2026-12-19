@@ -268,7 +268,7 @@ export function SearchModal() {
                 </span>
               </div>
               <span className="font-mono text-[10px] text-[#4b5563]">
-                Voltfast Docs
+                VoltFast Docs
               </span>
             </div>
           </motion.div>

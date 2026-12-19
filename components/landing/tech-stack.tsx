@@ -4,7 +4,7 @@ import { Section, SectionContainer } from 'components/layout/section';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 
-// Frameworks Voltfast sets up, then the tools it configures. Framework
+// Frameworks VoltFast sets up, then the tools it configures. Framework
 // icons: Simple Icons (CC0), https://simpleicons.org
 const TECH_STACK = [
   { name: 'Next.js', icon: '/icons/techs/next.js.svg' },

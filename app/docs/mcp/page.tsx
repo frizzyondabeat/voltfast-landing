@@ -5,18 +5,18 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'MCP Server — AI Agent Integration',
   description:
-    'Let AI agents detect, plan and health-check frontend projects with the Voltfast MCP server. Works with Claude Code, Cursor, Windsurf, VS Code and more.',
+    'Let AI agents detect, plan and health-check frontend projects with the VoltFast MCP server. Works with Claude Code, Cursor, Windsurf, VS Code and more.',
   alternates: { canonical: '/docs/mcp' },
   openGraph: {
-    title: 'MCP Server — AI Agent Integration | Voltfast',
+    title: 'MCP Server — AI Agent Integration | VoltFast',
     description:
-      'Scaffold frontend projects from AI agents with zero interaction using the Voltfast MCP server.',
+      'Scaffold frontend projects from AI agents with zero interaction using the VoltFast MCP server.',
     url: '/docs/mcp',
   },
   twitter: {
-    title: 'MCP Server — AI Agent Integration | Voltfast',
+    title: 'MCP Server — AI Agent Integration | VoltFast',
     description:
-      'Scaffold frontend projects from AI agents with zero interaction using the Voltfast MCP server.',
+      'Scaffold frontend projects from AI agents with zero interaction using the VoltFast MCP server.',
   },
 };
 
@@ -230,7 +230,7 @@ export default async function McpPage() {
             </h1>
 
             <p className="max-w-[640px] text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px]">
-              Voltfast ships a built-in MCP server so AI agents can scaffold
+              VoltFast ships a built-in MCP server so AI agents can scaffold
               frontend projects without human interaction — generating config
               files and install commands on demand.
             </p>
@@ -520,7 +520,7 @@ export default async function McpPage() {
           <p className="max-w-[560px] text-[16px] leading-[26px] text-[#c3caac]">
             Four tools cover the setup lifecycle: detect, plan, apply, and
             check. All inputs are validated with Zod schemas, and every
-            framework Voltfast supports works through them.
+            framework VoltFast supports works through them.
           </p>
 
           <div className="flex w-full flex-col gap-[32px]">

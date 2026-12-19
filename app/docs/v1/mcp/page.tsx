@@ -4,12 +4,12 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'MCP Server (v1)',
   description:
-    'The Voltfast v1.3 MCP server: detect_project, plan_setup and plan_test_setup tools for AI agents.',
+    'The VoltFast v1.3 MCP server: detect_project, plan_setup and plan_test_setup tools for AI agents.',
   alternates: { canonical: '/docs/v1/mcp' },
   openGraph: {
-    title: 'MCP Server (v1) | Voltfast',
+    title: 'MCP Server (v1) | VoltFast',
     description:
-      'The Voltfast v1.3 MCP server: detect_project, plan_setup and plan_test_setup tools for AI agents.',
+      'The VoltFast v1.3 MCP server: detect_project, plan_setup and plan_test_setup tools for AI agents.',
     url: '/docs/v1/mcp',
   },
 };
@@ -199,7 +199,7 @@ export default function McpPage() {
             </h1>
 
             <p className="max-w-[640px] text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px]">
-              Voltfast ships a built-in MCP server so AI agents can scaffold
+              VoltFast ships a built-in MCP server so AI agents can scaffold
               frontend projects without human interaction — generating config
               files and install commands on demand.
             </p>

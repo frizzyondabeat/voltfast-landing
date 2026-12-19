@@ -10,7 +10,7 @@ const FEATURES = [
   {
     title: 'Accelerated Setup',
     description:
-      'Skip the boilerplate phase. Voltfast dramatically accelerates your project setup so you can start shipping features in milliseconds.',
+      'Skip the boilerplate phase. VoltFast dramatically accelerates your project setup so you can start shipping features in milliseconds.',
     icon: Lightning,
     colors: [[191, 255, 0]], // Lime
   },

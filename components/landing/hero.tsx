@@ -11,7 +11,7 @@ export function Hero() {
 
         <h1 className="font-space-grotesk relative z-10 mb-8 text-center text-6xl leading-none font-light tracking-[-0.05em] md:text-[128px]">
           <span className="sr-only">
-            Voltfast CLI — Zero-Config Setup for Next.js, Vite, Astro,
+            VoltFast CLI — Zero-Config Setup for Next.js, Vite, Astro,
             SvelteKit, Angular &amp; More.{' '}
           </span>
           Setup,{' '}

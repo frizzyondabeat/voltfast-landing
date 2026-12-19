@@ -8,7 +8,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 const DESCRIPTION =
-  'Voltfast CLI docs: set up Tailwind CSS, ESLint, Prettier, git hooks and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.';
+  'VoltFast CLI docs: set up Tailwind CSS, ESLint, Prettier, git hooks and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.';
 
 export const metadata: Metadata = {
   title: 'Documentation',
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     canonical: '/docs',
   },
   openGraph: {
-    title: 'Documentation | Voltfast',
+    title: 'Documentation | VoltFast',
     description: DESCRIPTION,
     url: '/docs',
   },
   twitter: {
-    title: 'Documentation | Voltfast',
+    title: 'Documentation | VoltFast',
     description: DESCRIPTION,
   },
 };
@@ -47,7 +47,7 @@ export default async function DocsPage() {
 
           <div className="flex w-full flex-col items-start">
             <h1 className="font-['Space_Grotesk'] text-[48px] leading-[1.1] font-bold tracking-[-3px] text-white md:text-[60px] md:leading-[60px]">
-              Voltfast <br className="hidden md:block" />
+              VoltFast <br className="hidden md:block" />
               <span className="text-[#b8f600]">Documentation</span>
             </h1>
           </div>
@@ -163,10 +163,10 @@ export default async function DocsPage() {
 
               <div className="flex w-full flex-col items-start gap-[12px] pb-[32px]">
                 <h3 className="text-[20px] leading-[28px] font-bold text-[#e5e2e1]">
-                  Initialize Voltfast
+                  Initialize VoltFast
                 </h3>
                 <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                  Run setup inside your project. Voltfast detects the framework
+                  Run setup inside your project. VoltFast detects the framework
                   and configures Tailwind, linting, formatting and git hooks for
                   it.
                 </p>
@@ -558,7 +558,7 @@ export default async function DocsPage() {
             href="/docs/supported-stacks"
             className="text-[14px] font-medium text-[#b8f600] hover:underline"
           >
-            What Voltfast sets up for each framework →
+            What VoltFast sets up for each framework →
           </Link>
         </section>
       </ScrollReveal>
@@ -579,7 +579,7 @@ export default async function DocsPage() {
 
           <div className="flex w-full max-w-[672px] flex-col items-start gap-[24px]">
             <p className="text-[16px] leading-[26px] text-[#c3caac]">
-              Voltfast is an open ecosystem. We welcome contributions to the
+              VoltFast is an open ecosystem. We welcome contributions to the
               core CLI, framework templates, and documentation.
             </p>
 

@@ -26,13 +26,13 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://voltfast.dev';
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
-    template: '%s | Voltfast',
+    default: 'VoltFast CLI — Zero-Config Setup for Next.js, Vite & More',
+    template: '%s | VoltFast',
   },
   description:
     'Zero-config CLI that sets up Tailwind CSS, ESLint, Prettier, git hooks, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
   keywords: [
-    'Voltfast CLI',
+    'VoltFast CLI',
     'zero-config CLI',
     'scaffold Next.js project',
     'Next.js CLI tool',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     'project scaffolding tool',
     'file naming convention CLI',
     'kebab-case camelCase rename CLI',
-    'Voltfast',
+    'VoltFast',
   ],
   authors: [
     {
@@ -73,20 +73,20 @@ export const metadata: Metadata = {
         url: `/api/og`,
         width: 1200,
         height: 630,
-        alt: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
+        alt: 'VoltFast CLI — Zero-Config Setup for Next.js, Vite & More',
       },
     ],
     type: 'website',
     locale: 'en_US',
     url: '/',
-    title: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
+    title: 'VoltFast CLI — Zero-Config Setup for Next.js, Vite & More',
     description:
       'One command sets up Tailwind CSS, ESLint, Prettier, git hooks and shadcn/ui in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
-    siteName: 'Voltfast',
+    siteName: 'VoltFast',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
+    title: 'VoltFast CLI — Zero-Config Setup for Next.js, Vite & More',
     description:
       'One command sets up Tailwind CSS, ESLint, Prettier, git hooks and shadcn/ui in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
     creator: '@frizzyondabeat',
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
 const softwareAppJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Voltfast CLI',
+  name: 'VoltFast CLI',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Windows, macOS, Linux',
   offers: {
@@ -140,7 +140,7 @@ const softwareAppJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Voltfast',
+  name: 'VoltFast',
   url: APP_URL,
   description: 'Zero-config CLI that sets up modern frontend projects.',
   potentialAction: {

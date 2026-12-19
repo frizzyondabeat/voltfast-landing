@@ -14,7 +14,7 @@ const TOC_BY_PATH: Record<string, TocItem[]> = {
   '/docs': [{ name: 'Introduction', href: '/docs#introduction' }],
   '/docs/quick-start': [
     { name: 'Create a New Project', href: '/docs/quick-start#create-project' },
-    { name: 'Initialize Voltfast', href: '/docs/quick-start#initialize' },
+    { name: 'Initialize VoltFast', href: '/docs/quick-start#initialize' },
     { name: 'Start Dev Server', href: '/docs/quick-start#start-server' },
     { name: 'Next Steps', href: '/docs/quick-start#next-steps' },
   ],
@@ -67,7 +67,7 @@ const TOC_BY_PATH: Record<string, TocItem[]> = {
       name: 'Create a New Project',
       href: '/docs/v1/quick-start#create-project',
     },
-    { name: 'Initialize Voltfast', href: '/docs/v1/quick-start#initialize' },
+    { name: 'Initialize VoltFast', href: '/docs/v1/quick-start#initialize' },
     { name: 'Start Dev Server', href: '/docs/v1/quick-start#start-server' },
   ],
   '/docs/v1/features': [

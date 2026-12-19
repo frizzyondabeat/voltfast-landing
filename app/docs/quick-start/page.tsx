@@ -6,7 +6,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 const DESCRIPTION =
-  '3 steps: start from your framework’s starter, run Voltfast CLI to configure Tailwind CSS, ESLint, Prettier and git hooks, then start your dev server.';
+  '3 steps: start from your framework’s starter, run VoltFast CLI to configure Tailwind CSS, ESLint, Prettier and git hooks, then start your dev server.';
 
 export const metadata: Metadata = {
   title: 'Quick Start — Set Up Your Project in Seconds',
@@ -15,12 +15,12 @@ export const metadata: Metadata = {
     canonical: '/docs/quick-start',
   },
   openGraph: {
-    title: 'Quick Start — Set Up Your Project in Seconds | Voltfast',
+    title: 'Quick Start — Set Up Your Project in Seconds | VoltFast',
     description: DESCRIPTION,
     url: '/docs/quick-start',
   },
   twitter: {
-    title: 'Quick Start — Set Up Your Project in Seconds | Voltfast',
+    title: 'Quick Start — Set Up Your Project in Seconds | VoltFast',
     description: DESCRIPTION,
   },
 };
@@ -30,9 +30,9 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://voltfast.dev';
 const howToJsonLd = (pkg: string) => ({
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to set up a frontend project with Voltfast CLI',
+  name: 'How to set up a frontend project with VoltFast CLI',
   description:
-    'Configure Tailwind CSS, ESLint, Prettier and git hooks in a Next.js, Vite, Astro, Nuxt, SvelteKit, Angular or Solid project with Voltfast CLI in three steps, then add tests with one more command.',
+    'Configure Tailwind CSS, ESLint, Prettier and git hooks in a Next.js, Vite, Astro, Nuxt, SvelteKit, Angular or Solid project with VoltFast CLI in three steps, then add tests with one more command.',
   step: [
     {
       '@type': 'HowToStep',
@@ -44,8 +44,8 @@ const howToJsonLd = (pkg: string) => ({
     {
       '@type': 'HowToStep',
       position: 2,
-      name: 'Initialize Voltfast',
-      text: `Run "npx ${pkg} setup" inside your project. Voltfast detects your framework and configures Tailwind CSS, ESLint, Prettier, Husky and Commitlint the way the framework’s guides do.`,
+      name: 'Initialize VoltFast',
+      text: `Run "npx ${pkg} setup" inside your project. VoltFast detects your framework and configures Tailwind CSS, ESLint, Prettier, Husky and Commitlint the way the framework’s guides do.`,
       url: `${APP_URL}/docs/quick-start#initialize`,
     },
     {
@@ -75,7 +75,7 @@ const NEXT_STEPS = [
     title: 'Check your framework',
     href: '/docs/supported-stacks',
     description:
-      'What Voltfast sets up for each of the 11 supported frameworks.',
+      'What VoltFast sets up for each of the 11 supported frameworks.',
   },
 ];
 
@@ -123,7 +123,7 @@ export default async function QuickStartPage() {
                   </h2>
                   <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
                     Start from your framework’s official starter, or skip this
-                    step and run Voltfast in an existing project.
+                    step and run VoltFast in an existing project.
                   </p>
                   <div className="mt-4 w-full overflow-hidden rounded-[8px] border border-white/5 bg-[#0e0e0e]">
                     <div className="flex items-center gap-[8px] border-b border-white/5 px-[24px] py-[16px]">
@@ -174,10 +174,10 @@ export default async function QuickStartPage() {
                 </div>
                 <div className="flex w-full flex-col items-start gap-[12px] pb-[32px]">
                   <h2 className="text-[20px] leading-[28px] font-bold text-[#e5e2e1]">
-                    Initialize Voltfast
+                    Initialize VoltFast
                   </h2>
                   <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                    Run setup inside your project. Voltfast detects the
+                    Run setup inside your project. VoltFast detects the
                     framework, asks which tools you want, and configures them
                     the way that framework’s guides do. Add{' '}
                     <code className="font-mono text-white">--yes</code> to skip

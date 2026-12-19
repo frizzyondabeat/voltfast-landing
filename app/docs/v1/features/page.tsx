@@ -5,12 +5,12 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Features (v1)',
   description:
-    'What Voltfast v1.3 configures: Tailwind CSS, ESLint, Prettier, Husky, Commitlint, shadcn/ui, TypeScript aliases, tests and filename rules.',
+    'What VoltFast v1.3 configures: Tailwind CSS, ESLint, Prettier, Husky, Commitlint, shadcn/ui, TypeScript aliases, tests and filename rules.',
   alternates: { canonical: '/docs/v1/features' },
   openGraph: {
-    title: 'Features (v1) | Voltfast',
+    title: 'Features (v1) | VoltFast',
     description:
-      'What Voltfast v1.3 configures: Tailwind CSS, ESLint, Prettier, Husky, Commitlint, shadcn/ui, TypeScript aliases, tests and filename rules.',
+      'What VoltFast v1.3 configures: Tailwind CSS, ESLint, Prettier, Husky, Commitlint, shadcn/ui, TypeScript aliases, tests and filename rules.',
     url: '/docs/v1/features',
   },
 };
@@ -27,7 +27,7 @@ const FEATURES: Feature[] = [
     id: 'automatic-tooling',
     title: 'Automatic Tooling',
     description:
-      'Instantly configures TypeScript, Vitest, and Tailwind with zero manual file creation required. Voltfast writes every config file so you never have to touch a tsconfig or postcss.config again.',
+      'Instantly configures TypeScript, Vitest, and Tailwind with zero manual file creation required. VoltFast writes every config file so you never have to touch a tsconfig or postcss.config again.',
   },
   {
     id: 'best-practices',
@@ -88,7 +88,7 @@ export default function FeaturesPage() {
           </h1>
 
           <p className="max-w-[672px] text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px]">
-            Everything Voltfast configures automatically — so your project is
+            Everything VoltFast configures automatically — so your project is
             production-ready from the first command.
           </p>
 

@@ -5,21 +5,21 @@ import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
 
 const DESCRIPTION =
-  'Voltfast configures Tailwind CSS, ESLint, Prettier, Husky, shadcn/ui and tests for 11 frameworks, renames files safely, finds unused assets and runs in CI.';
+  'VoltFast configures Tailwind CSS, ESLint, Prettier, Husky, shadcn/ui and tests for 11 frameworks, renames files safely, finds unused assets and runs in CI.';
 
 export const metadata: Metadata = {
-  title: 'Features — What Voltfast CLI Configures',
+  title: 'Features — What VoltFast CLI Configures',
   description: DESCRIPTION,
   alternates: {
     canonical: '/docs/features',
   },
   openGraph: {
-    title: 'Features — What Voltfast CLI Configures | Voltfast',
+    title: 'Features — What VoltFast CLI Configures | VoltFast',
     description: DESCRIPTION,
     url: '/docs/features',
   },
   twitter: {
-    title: 'Features — What Voltfast CLI Configures | Voltfast',
+    title: 'Features — What VoltFast CLI Configures | VoltFast',
     description: DESCRIPTION,
   },
 };
@@ -115,7 +115,7 @@ export default async function FeaturesPage() {
           </h1>
 
           <p className="max-w-[672px] text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px]">
-            Everything Voltfast configures and checks for you, adapted to the
+            Everything VoltFast configures and checks for you, adapted to the
             framework you use.
           </p>
 

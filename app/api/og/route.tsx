@@ -82,7 +82,7 @@ export async function GET() {
               letterSpacing: '-3px',
             }}
           >
-            Voltfast CLI
+            VoltFast CLI
           </span>
           <span
             style={{

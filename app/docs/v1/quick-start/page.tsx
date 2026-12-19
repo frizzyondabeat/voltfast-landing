@@ -5,12 +5,12 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Quick Start (v1)',
   description:
-    'Get started with Voltfast v1.3: create a Next.js or Vite project and run one command to configure its tooling.',
+    'Get started with VoltFast v1.3: create a Next.js or Vite project and run one command to configure its tooling.',
   alternates: { canonical: '/docs/v1/quick-start' },
   openGraph: {
-    title: 'Quick Start (v1) | Voltfast',
+    title: 'Quick Start (v1) | VoltFast',
     description:
-      'Get started with Voltfast v1.3: create a Next.js or Vite project and run one command to configure its tooling.',
+      'Get started with VoltFast v1.3: create a Next.js or Vite project and run one command to configure its tooling.',
     url: '/docs/v1/quick-start',
   },
 };
@@ -91,10 +91,10 @@ export default function QuickStartPage() {
                 </div>
                 <div className="flex w-full flex-col items-start gap-[12px] pb-[32px]">
                   <h2 className="text-[20px] leading-[28px] font-bold text-[#e5e2e1]">
-                    Initialize Voltfast
+                    Initialize VoltFast
                   </h2>
                   <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                    Navigate into your project and run the Voltfast setup
+                    Navigate into your project and run the VoltFast setup
                     command to configure Tailwind, animations, and essential
                     utilities.
                   </p>

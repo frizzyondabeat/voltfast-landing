@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Voltfast - Setup, Simplified',
-    short_name: 'Voltfast',
+    name: 'VoltFast - Setup, Simplified',
+    short_name: 'VoltFast',
     description: 'A high-velocity toolkit designed for builders. Scaffold, lint, and deploy modern applications.',
     start_url: '/',
     display: 'standalone',
