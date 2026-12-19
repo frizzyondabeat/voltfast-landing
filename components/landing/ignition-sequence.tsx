@@ -15,7 +15,7 @@ const SEQUENCE_STEPS = [
     title: 'INJECT',
     description:
       'Execute the Voltfast engine. We automatically install, configure, and wire up your entire developer toolchain in seconds.',
-    command: 'pnpx @frizzyondabeat/volt-fast setup',
+    command: 'pnpx {pkg} setup',
     highlight: false,
   },
   {
@@ -28,7 +28,7 @@ const SEQUENCE_STEPS = [
   },
 ];
 
-export function IgnitionSequence() {
+export function IgnitionSequence({ pkg }: { pkg: string }) {
   return (
     <Section>
       <SectionContainer className="px-8 py-24 md:px-16 md:py-32">
@@ -72,7 +72,7 @@ export function IgnitionSequence() {
                       step.highlight ? 'text-[#bfff00]' : 'text-[#e5e2e3]'
                     )}
                   >
-                    {step.command}
+                    {step.command.replace('{pkg}', pkg)}
                   </code>
                 </div>
               </div>

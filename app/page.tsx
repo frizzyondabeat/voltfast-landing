@@ -1,3 +1,4 @@
+import { getV2Release } from 'lib/utils';
 import { IgnitionSequence } from '@/components/landing/ignition-sequence';
 import { CTA } from 'components/landing/cta';
 import { Features } from 'components/landing/features';
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   },
 };
 
-const faqJsonLd = {
+/** FAQ structured data; `pkg` is the package spec the commands run. */
+const faqJsonLd = (pkg: string) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
@@ -33,7 +35,7 @@ const faqJsonLd = {
       name: 'How do I install and use Voltfast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Run "npx @frizzyondabeat/volt-fast setup" (or "pnpx @frizzyondabeat/volt-fast setup" / "bunx @frizzyondabeat/volt-fast setup") inside your project. Voltfast detects your framework and configures the tooling for it. Add --yes to skip the prompts, for example in CI.',
+        text: `Run "npx ${pkg} setup" (or "pnpx ${pkg} setup" / "bunx ${pkg} setup") inside your project. Voltfast detects your framework and configures the tooling for it. Add --yes to skip the prompts, for example in CI.`,
       },
     },
     {
@@ -85,15 +87,17 @@ const faqJsonLd = {
       },
     },
   ],
-};
+});
 
-export default function Home() {
+export default async function Home() {
+  // v2 commands carry @beta until 2.0.0 is on npm's latest tag.
+  const { pkg } = await getV2Release();
   return (
     <>
       <ScrollNavbar />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(pkg)) }}
       />
       <HomeClient>
         <MainLayout>
@@ -104,16 +108,16 @@ export default function Home() {
             <TechStack />
           </ScrollReveal>
           <ScrollReveal>
-            <TerminalDemo />
+            <TerminalDemo pkg={pkg} />
           </ScrollReveal>
           <ScrollReveal>
             <Features />
           </ScrollReveal>
           <ScrollReveal>
-            <IgnitionSequence />
+            <IgnitionSequence pkg={pkg} />
           </ScrollReveal>
           <ScrollReveal>
-            <CTA />
+            <CTA pkg={pkg} />
           </ScrollReveal>
         </MainLayout>
       </HomeClient>

@@ -38,7 +38,7 @@ const COMMANDS: Command[] = [
     id: 'setup',
     name: 'setup',
     summary:
-      'Installs and configures Tailwind CSS, ESLint, Prettier, Husky, Commitlint and (where officially supported) shadcn/ui, the way your framework’s guide does it. The pre-commit hook lints (and optionally formats) only the files you commit, through lint-staged. Running setup again changes nothing. It stops before installing anything (exit 2) when finishing would break the project: no valid package.json, a legacy .eslintrc, or Tailwind 3.',
+      'Installs and configures Tailwind CSS, ESLint, Prettier, Husky, Commitlint and (where officially supported) shadcn/ui, the way your framework’s guide does it. The pre-commit hook lints (and optionally formats) only the files you commit, through lint-staged. Running the same setup again changes nothing; choosing more tools later adds only those. It stops before installing anything (exit 2) when finishing would break the project: no valid package.json, a legacy .eslintrc, or Tailwind 3.',
     example: 'setup',
     flags: [
       [

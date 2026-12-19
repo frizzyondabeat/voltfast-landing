@@ -7,12 +7,14 @@ import {
   useMotionValueEvent,
   useTransform,
 } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useMemo } from 'react';
 
-const TERMINAL_STEPS = [
+/** The demo's lines; `pkg` is the package spec its command runs. */
+function terminalSteps(pkg: string) {
+  return [
   <p key="1" className="mb-4 text-[#B8F600]">
     ➜ <span className="text-cyan-400">voltfast</span>{' '}
-    <span className="text-white">pnpx @frizzyondabeat/volt-fast setup</span>
+    <span className="text-white">pnpx {pkg} setup</span>
   </p>,
   <p key="2" className="text-orange-400">
     Volt-fast · Next.js detected
@@ -101,7 +103,8 @@ const TERMINAL_STEPS = [
     <span className="text-white">pnpm dev</span>
     <span className="animate-pulse text-white">_</span>
   </p>,
-];
+  ];
+}
 
 const TEXT_STEPS = [
   {
@@ -126,7 +129,8 @@ const TEXT_STEPS = [
   },
 ];
 
-export function TerminalDemo() {
+export function TerminalDemo({ pkg }: { pkg: string }) {
+  const steps = useMemo(() => terminalSteps(pkg), [pkg]);
   const containerRef = useRef<HTMLElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [visibleCount, setVisibleCount] = useState(1);
@@ -205,8 +209,8 @@ export function TerminalDemo() {
       typingProgress === 0
         ? 1
         : Math.min(
-            TERMINAL_STEPS.length,
-            Math.ceil(typingProgress * TERMINAL_STEPS.length)
+            steps.length,
+            Math.ceil(typingProgress * steps.length)
           );
 
     setVisibleCount((prev) => (prev !== count ? count : prev));
@@ -316,7 +320,7 @@ export function TerminalDemo() {
                     }}
                   >
                     <div className="p-6">
-                      {TERMINAL_STEPS.slice(0, visibleCount).map(
+                      {steps.slice(0, visibleCount).map(
                         (step, index) => (
                           <motion.div
                             key={index}
