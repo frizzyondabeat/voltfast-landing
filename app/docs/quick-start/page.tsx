@@ -1,46 +1,48 @@
+import { BetaNotice } from 'components/docs/beta-notice';
 import { ScrollReveal } from 'components/landing/scroll-reveal';
 import { CopyButton } from 'components/ui/copy-button';
 import { Metadata } from 'next';
+import Link from 'next/link';
+
+const DESCRIPTION =
+  '3 steps: start from your framework’s starter, run Voltfast CLI to configure Tailwind CSS, ESLint, Prettier and git hooks, then start your dev server.';
 
 export const metadata: Metadata = {
-  title: 'Quick Start — Scaffold Next.js in Seconds',
-  description:
-    '3-step guide: scaffold a Next.js or React project, run Voltfast CLI to auto-configure Tailwind CSS, ESLint & Prettier, then start your dev server.',
+  title: 'Quick Start — Set Up Your Project in Seconds',
+  description: DESCRIPTION,
   alternates: {
     canonical: '/docs/quick-start',
   },
   openGraph: {
-    title: 'Quick Start — Scaffold Next.js in Seconds | Voltfast',
-    description:
-      '3-step guide: scaffold a Next.js or React project, run Voltfast CLI to auto-configure Tailwind CSS, ESLint & Prettier, then start your dev server.',
+    title: 'Quick Start — Set Up Your Project in Seconds | Voltfast',
+    description: DESCRIPTION,
     url: '/docs/quick-start',
   },
   twitter: {
-    title: 'Quick Start — Scaffold Next.js in Seconds | Voltfast',
-    description:
-      '3-step guide: scaffold a Next.js or React project, run Voltfast CLI to auto-configure Tailwind CSS, ESLint & Prettier, then start your dev server.',
+    title: 'Quick Start — Set Up Your Project in Seconds | Voltfast',
+    description: DESCRIPTION,
   },
 };
 
 const howToJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to set up a Next.js project with Voltfast CLI',
+  name: 'How to set up a frontend project with Voltfast CLI',
   description:
-    'Scaffold and configure a production-ready Next.js project with Tailwind CSS, ESLint, Prettier, and Shadcn UI using the Voltfast CLI in three steps.',
+    'Configure Tailwind CSS, ESLint, Prettier, git hooks and tests in a Next.js, Vite, Astro, Nuxt, SvelteKit, Angular or Solid project with Voltfast CLI in three steps.',
   step: [
     {
       '@type': 'HowToStep',
       position: 1,
       name: 'Create a new project',
-      text: 'Generate a new Next.js or Vite React application using create-next-app or create-vite.',
+      text: 'Create a project with your framework’s official starter (create-next-app, create-vite, create-astro, sv create, ng new, ...), or use an existing project.',
       url: 'https://voltfast.vercel.app/docs/quick-start#create-project',
     },
     {
       '@type': 'HowToStep',
       position: 2,
       name: 'Initialize Voltfast',
-      text: 'Run "npx @frizzyondabeat/volt-fast setup" inside your project. Voltfast auto-detects your framework and configures Tailwind CSS, ESLint, Prettier, TypeScript aliases, and Shadcn UI.',
+      text: 'Run "npx @frizzyondabeat/volt-fast setup" inside your project. Voltfast detects your framework and configures Tailwind CSS, ESLint, Prettier, Husky and Commitlint the way the framework’s guides do.',
       url: 'https://voltfast.vercel.app/docs/quick-start#initialize',
     },
     {
@@ -52,6 +54,27 @@ const howToJsonLd = {
     },
   ],
 };
+
+const NEXT_STEPS = [
+  {
+    title: 'Add tests',
+    href: '/docs/cli#test',
+    description:
+      'Vitest, Jest or Cypress, set up the way your framework recommends.',
+  },
+  {
+    title: 'Run it in CI',
+    href: '/docs/cli#ci',
+    description:
+      'Check filenames, unused assets and project health on every pull request.',
+  },
+  {
+    title: 'Check your framework',
+    href: '/docs/supported-stacks',
+    description:
+      'What Voltfast sets up for each of the 11 supported frameworks.',
+  },
+];
 
 export default function QuickStartPage() {
   return (
@@ -69,6 +92,12 @@ export default function QuickStartPage() {
             <h1 className="font-['Space_Grotesk'] text-[48px] leading-[1.1] font-bold tracking-[-3px] text-white md:text-[60px] md:leading-[60px]">
               Quick <span className="text-[#b8f600]">Start</span>
             </h1>
+
+            <BetaNotice>
+              Using Astro, Vue, Nuxt, Svelte, SvelteKit, Angular, React Router
+              or Solid? Their support is in the v2 beta, so run setup with{' '}
+              <code className="font-mono text-white">@beta</code>:
+            </BetaNotice>
 
             <div className="flex w-full flex-col items-start gap-[48px]">
               {/* Step 1 */}
@@ -89,7 +118,8 @@ export default function QuickStartPage() {
                     Create a New Project
                   </h2>
                   <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                    Start by generating a new Next.js or Vite React application.
+                    Start from your framework’s official starter, or skip this
+                    step and run Voltfast in an existing project.
                   </p>
                   <div className="mt-4 w-full overflow-hidden rounded-[8px] border border-white/5 bg-[#0e0e0e]">
                     <div className="flex items-center gap-[8px] border-b border-white/5 px-[24px] py-[16px]">
@@ -104,12 +134,19 @@ export default function QuickStartPage() {
                           npx create-next-app@latest my-fast-app
                         </span>
                       </div>
-                      <div className="mt-2 text-[#9ca3af]"># Or using Vite</div>
+                      <div className="mt-2 text-[#9ca3af]">
+                        # Or any supported framework
+                      </div>
                       <div className="flex items-center gap-[8px]">
                         <span className="text-[#b8f600]">❯</span>
                         <span className="text-[#e5e2e1]">
-                          npm create vite@latest my-fast-app -- --template
-                          react-ts
+                          npx sv create my-fast-app
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-[8px]">
+                        <span className="text-[#b8f600]">❯</span>
+                        <span className="text-[#e5e2e1]">
+                          npx @angular/cli new my-fast-app
                         </span>
                       </div>
                     </div>
@@ -136,9 +173,11 @@ export default function QuickStartPage() {
                     Initialize Voltfast
                   </h2>
                   <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                    Navigate into your project and run the Voltfast setup
-                    command to configure Tailwind, animations, and essential
-                    utilities.
+                    Run setup inside your project. Voltfast detects the
+                    framework, asks which tools you want, and configures them
+                    the way that framework’s guides do. Add{' '}
+                    <code className="font-mono text-white">--yes</code> to skip
+                    the prompts.
                   </p>
                   <div className="mt-4 w-full overflow-hidden rounded-[8px] border border-white/5 bg-[#0e0e0e]">
                     <div className="flex items-center gap-[8px] border-b border-white/5 px-[24px] py-[16px]">
@@ -158,17 +197,12 @@ export default function QuickStartPage() {
                         </span>
                       </div>
                       <div className="mt-4 text-[#9cf0ff]">
-                        ✔ Detected framework: nextjs
+                        ✔ Installed dependencies successfully
                       </div>
-                      <div className="text-[#9cf0ff]">
-                        ✔ Installing dependencies...
-                      </div>
-                      <div className="text-[#9cf0ff]">
-                        ✔ Configuring Tailwind CSS...
-                      </div>
-                      <div className="text-[#9cf0ff]">
-                        ✔ Adding utility functions...
-                      </div>
+                      <div className="text-[#9cf0ff]">✔ Added Tailwind CSS</div>
+                      <div className="text-[#9cf0ff]">✔ Added Prettier</div>
+                      <div className="text-[#9cf0ff]">✔ Added ESLint</div>
+                      <div className="text-[#9cf0ff]">✔ Added Husky</div>
                       <div className="mt-2 text-[#b8f600]">
                         ✨ Setup complete!
                       </div>
@@ -177,7 +211,7 @@ export default function QuickStartPage() {
                   </div>
                   <div className="mt-2 flex items-center gap-[12px]">
                     <p className="text-[14px] leading-[20px] text-[#c3caac]">
-                      Also works with:
+                      Copy for npm, pnpm or Bun:
                     </p>
                     <div className="rounded-[6px] bg-[#0e0e0e] px-[16px] py-[8px]">
                       <CopyButton
@@ -208,8 +242,9 @@ export default function QuickStartPage() {
                     Start Development Server
                   </h2>
                   <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                    Fire up the kinetic engine. Our Turbopack-powered dev server
-                    boots in milliseconds.
+                    Start your dev server as usual: everything is configured.
+                    Run <code className="font-mono text-white">doctor</code> any
+                    time to check the setup.
                   </p>
                   <div className="mt-4 w-full overflow-hidden rounded-[8px] border border-white/5 bg-[#0e0e0e]">
                     <div className="flex items-center gap-[8px] border-b border-white/5 px-[24px] py-[16px]">
@@ -223,7 +258,7 @@ export default function QuickStartPage() {
                         <span className="text-[#e5e2e1]">npm run dev</span>
                       </div>
                       <div className="mt-2 text-[#9cf0ff]">
-                        ▲ Next.js 14.2.0 (Turbopack)
+                        ▲ Next.js 16 (Turbopack)
                       </div>
                       <div className="text-[#9ca3af]">
                         - Local: http://localhost:3000
@@ -239,6 +274,34 @@ export default function QuickStartPage() {
             </div>
           </section>
         </ScrollReveal>
+
+        <section
+          className="flex w-full flex-col gap-[24px]"
+          aria-labelledby="next-steps"
+        >
+          <h2
+            id="next-steps"
+            className="scroll-mt-[128px] font-['Space_Grotesk'] text-[24px] leading-[36px] font-bold text-[#e5e2e1] md:scroll-mt-[96px] md:text-[30px]"
+          >
+            Next steps
+          </h2>
+          <div className="grid w-full grid-cols-1 gap-[16px] md:grid-cols-3">
+            {NEXT_STEPS.map((step) => (
+              <Link
+                key={step.href}
+                href={step.href}
+                className="flex flex-col gap-[8px] rounded-[12px] border border-white/5 bg-[#1c1b1b] p-[20px] transition-colors hover:border-[rgba(184,246,0,0.4)]"
+              >
+                <span className="text-[16px] font-bold text-[#e5e2e1]">
+                  {step.title} →
+                </span>
+                <span className="text-[14px] leading-[22px] text-[#9ca3af]">
+                  {step.description}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   );

@@ -15,7 +15,7 @@ const TERMINAL_STEPS = [
     <span className="text-white">pnpx @frizzyondabeat/volt-fast setup</span>
   </p>,
   <p key="2" className="text-orange-400">
-    Boilerplate CLI 🤓
+    Volt-fast · Next.js detected
   </p>,
   <p key="3" className="mb-4 text-white">
     Let&apos;s set up your project!
@@ -27,24 +27,27 @@ const TERMINAL_STEPS = [
       <p className="text-xs text-[#a3a3a3]">
         Recommended: All of them. They work really well together.
       </p>
-      <p className="text-[#a3a3a3]">Tailwind, ESLint, Prettier, Shadcn UI</p>
+      <p className="text-[#a3a3a3]">
+        Tailwind CSS, ESLint, Prettier, Husky, Shadcn UI
+      </p>
     </div>
   </div>,
   <div key="5" className="mb-4 flex gap-2">
     <span className="text-[#B8F600]">◇</span>
     <p className="text-white">
-      Write Tailwind CSS file? <span className="text-[#a3a3a3]">Yes</span>
+      Filename naming convention?{' '}
+      <span className="text-[#a3a3a3]">kebab-case</span>
     </p>
   </div>,
   <div key="6" className="mb-4 rounded border border-purple-500/30 p-3">
     <p className="mb-2 text-purple-400">
-      <span className="mr-2">i</span>CLI will run the following npm command:
+      <span className="mr-2">i</span>CLI will run the following command:
     </p>
     <p className="text-xs text-[#a3a3a3]">
-      pnpm add -D tailwindcss postcss @tailwindcss/postcss eslint
-      eslint-plugin-react eslint-plugin-react-hooks @typescript-eslint/parser
-      eslint-plugin-prettier prettier @trivago/prettier-plugin-sort-imports
-      prettier-plugin-tailwindcss
+      pnpm add -D tailwindcss @tailwindcss/postcss eslint@^9 @eslint/js@^9
+      eslint-plugin-react eslint-plugin-react-hooks @next/eslint-plugin-next
+      eslint-plugin-check-file typescript-eslint eslint-config-prettier prettier
+      @trivago/prettier-plugin-sort-imports prettier-plugin-tailwindcss husky
     </p>
   </div>,
   <div key="7" className="mb-4 flex gap-2">
@@ -57,13 +60,16 @@ const TERMINAL_STEPS = [
     <span className="mr-2 text-green-500">✔</span>Installed dependencies
   </p>,
   <p key="9" className="mb-1">
-    <span className="mr-2 text-green-500">✔</span>Added Tailwind
+    <span className="mr-2 text-green-500">✔</span>Added Tailwind CSS
   </p>,
   <p key="10" className="mb-1">
     <span className="mr-2 text-green-500">✔</span>Added Prettier
   </p>,
   <p key="11" className="mb-1">
     <span className="mr-2 text-green-500">✔</span>Added ESLint
+  </p>,
+  <p key="11b" className="mb-1">
+    <span className="mr-2 text-green-500">✔</span>Added Husky
   </p>,
   <p key="12" className="mb-1">
     <span className="mr-2 text-green-500">✔</span>Updated tsconfig.json with
@@ -85,7 +91,7 @@ const TERMINAL_STEPS = [
     successfully.
   </p>,
   <p key="17" className="mb-4 text-[#e879f9]">
-    🌸 Done! You just saved{' '}
+    🥳 Done! You just saved{' '}
     <span className="bg-purple-500/20 px-1">a few minutes</span> in your day.
     Enjoy the little things in life. ✨
   </p>,
@@ -105,7 +111,7 @@ const TEXT_STEPS = [
   {
     title: 'Modern Tooling',
     description:
-      'Get Tailwind, ESLint, and Prettier perfectly configured out of the box. No more configuration fatigue.',
+      'Tailwind, ESLint, Prettier and git hooks, configured the way your framework’s guides do it. Next.js, Vite, Astro, SvelteKit, Angular and more.',
   },
   {
     title: 'Beautiful Components',
@@ -206,9 +212,9 @@ export function TerminalDemo() {
 
     // Determine active text phase based on visibleCount
     let newIndex = 0;
-    if (count >= 16) {
+    if (count >= 17) {
       newIndex = 3;
-    } else if (count >= 12) {
+    } else if (count >= 13) {
       newIndex = 2;
     } else if (count >= 4) {
       newIndex = 1;

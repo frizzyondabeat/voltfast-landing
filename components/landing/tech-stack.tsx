@@ -4,16 +4,26 @@ import { Section, SectionContainer } from 'components/layout/section';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 
+// Frameworks Voltfast sets up, then the tools it configures. Framework
+// icons: Simple Icons (CC0), https://simpleicons.org
 const TECH_STACK = [
-  { name: 'React', icon: '/icons/techs/react.svg' },
   { name: 'Next.js', icon: '/icons/techs/next.js.svg' },
-  { name: 'TypeScript', icon: '/icons/techs/typescript.svg' },
+  { name: 'React', icon: '/icons/techs/react.svg' },
   { name: 'Vite', icon: '/icons/techs/vite.svg' },
+  { name: 'Astro', icon: '/icons/techs/astro.svg' },
+  { name: 'Nuxt', icon: '/icons/techs/nuxt.svg' },
+  { name: 'Vue', icon: '/icons/techs/vue.svg' },
+  { name: 'Svelte', icon: '/icons/techs/svelte.svg' },
+  { name: 'Angular', icon: '/icons/techs/angular.svg' },
+  { name: 'Solid', icon: '/icons/techs/solid.svg' },
+  { name: 'React Router', icon: '/icons/techs/react-router.svg' },
+  { name: 'TypeScript', icon: '/icons/techs/typescript.svg' },
   { name: 'Tailwind CSS', icon: '/icons/techs/tailwind.svg' },
   { name: 'ESLint', icon: '/icons/techs/eslint.svg' },
   { name: 'Prettier', icon: '/icons/techs/prettier.svg' },
+  { name: 'Vitest', icon: '/icons/techs/vitest.svg' },
   { name: 'Jest', icon: '/icons/techs/jest.svg' },
-  { name: 'Storybook', icon: '/icons/techs/storybook.svg' },
+  { name: 'Cypress', icon: '/icons/techs/cypress.svg' },
 ];
 
 export function TechStack() {
@@ -32,7 +42,7 @@ export function TechStack() {
             className="flex w-max shrink-0 items-center gap-16 pr-16"
             animate={{ x: ['0%', '-50%'] }}
             transition={{
-              duration: 20,
+              duration: 38,
               ease: 'linear',
               repeat: Infinity,
             }}

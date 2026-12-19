@@ -56,19 +56,20 @@ export default function ContributingPage() {
                 <li className="pl-[8px] leading-[20px]">
                   Run{' '}
                   <code className="mx-[4px] rounded-[2px] bg-white/5 px-[4px] py-[1px] font-mono text-[14px] text-white">
-                    npm run build
+                    pnpm typecheck && pnpm build
                   </code>{' '}
                   to check for type errors.
                 </li>
                 <li className="pl-[8px] leading-[20px]">
                   Ensure all tests pass using{' '}
                   <code className="mx-[4px] rounded-[2px] bg-white/5 px-[4px] py-[1px] font-mono text-[14px] text-white">
-                    npm test
+                    pnpm test
                   </code>
                   .
                 </li>
                 <li className="pl-[8px] leading-[20px]">
-                  Submit a PR with a detailed description of your changes.
+                  Open a pull request with a detailed description. CI runs the
+                  type check, tests, build and a security scan on it.
                 </li>
               </ol>
             </div>

@@ -21,17 +21,16 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-mono',
 });
 
-const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL || 'https://voltfast.dev';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://voltfast.dev';
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: 'Voltfast CLI — Zero-Config Next.js & React Setup',
+    default: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
     template: '%s | Voltfast',
   },
   description:
-    'Zero-config CLI that scaffolds Next.js & React projects — auto-configures Tailwind CSS, ESLint, Prettier & Shadcn UI in seconds. Run npx @frizzyondabeat/volt-fast setup to start.',
+    'Zero-config CLI that sets up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more. One command.',
   keywords: [
     'Voltfast CLI',
     'zero-config CLI',
@@ -44,6 +43,13 @@ export const metadata: Metadata = {
     'Tailwind ESLint Prettier setup',
     'Shadcn UI setup CLI',
     'TypeScript React scaffold',
+    'Astro Tailwind ESLint setup',
+    'Nuxt Vue ESLint Prettier setup',
+    'SvelteKit Tailwind setup CLI',
+    'Angular Tailwind ESLint setup',
+    'Solid Tailwind setup',
+    'project health check CLI',
+    'unused assets cleanup CLI',
     'npx scaffold nextjs tailwind typescript',
     'developer CLI tool',
     'project scaffolding tool',
@@ -67,22 +73,22 @@ export const metadata: Metadata = {
         url: `/api/og`,
         width: 1200,
         height: 630,
-        alt: 'Voltfast CLI — Zero-Config Setup for Next.js & React',
+        alt: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
       },
     ],
     type: 'website',
     locale: 'en_US',
     url: '/',
-    title: 'Voltfast CLI — Zero-Config Next.js & React Setup',
+    title: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
     description:
-      'Zero-config CLI that scaffolds Next.js & React projects — auto-configures Tailwind CSS, ESLint, Prettier & Shadcn UI in seconds.',
+      'One command sets up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
     siteName: 'Voltfast',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Voltfast CLI — Zero-Config Next.js & React Setup',
+    title: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
     description:
-      'Zero-config CLI that scaffolds Next.js & React projects — auto-configures Tailwind CSS, ESLint, Prettier & Shadcn UI in seconds.',
+      'One command sets up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
     creator: '@frizzyondabeat',
   },
   verification: {
@@ -102,13 +108,13 @@ const softwareAppJsonLd = {
     priceCurrency: 'USD',
   },
   description:
-    'Zero-config CLI for scaffolding Next.js and React projects — auto-configures Tailwind CSS, ESLint, Prettier, TypeScript aliases, and Shadcn UI.',
+    'One command sets up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
   url: APP_URL,
   downloadUrl: 'https://www.npmjs.com/package/@frizzyondabeat/volt-fast',
   installUrl: 'https://www.npmjs.com/package/@frizzyondabeat/volt-fast',
   softwareVersion: 'latest',
   keywords:
-    'CLI, Next.js, React, scaffold, Tailwind CSS, ESLint, Prettier, TypeScript, Shadcn UI',
+    'CLI, Next.js, Vite, React, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, Solid, Tailwind CSS, ESLint, Prettier, TypeScript, Shadcn UI',
   author: {
     '@type': 'Person',
     name: 'frizzyondabeat',
@@ -122,10 +128,12 @@ const softwareAppJsonLd = {
     'Auto-configure Prettier',
     'Shadcn UI initialization',
     'TypeScript path aliases',
-    'Next.js 14+ full scaffolding',
-    'React Vite project scaffolding',
+    'Framework detection: Next.js, Vite, React Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart, Solid',
     'Filename convention enforcement (kebab-case, camelCase, PascalCase, snake_case)',
-    'Test runner scaffolding (Vitest, Jest)',
+    'Test runner scaffolding (Vitest, Jest, Cypress)',
+    'Project health check (doctor)',
+    'Unused static asset detection',
+    'CI mode with --check, --json and exit codes',
   ],
 };
 
@@ -134,8 +142,7 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   name: 'Voltfast',
   url: APP_URL,
-  description:
-    'Zero-config CLI for scaffolding Next.js and React projects.',
+  description: 'Zero-config CLI that sets up modern frontend projects.',
   potentialAction: {
     '@type': 'SearchAction',
     target: {

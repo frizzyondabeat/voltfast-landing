@@ -1,6 +1,6 @@
 import { DocsMobileNav } from 'components/docs/docs-mobile-nav';
-import { DocsSidebar } from 'components/docs/scroll-spy';
 import { DocsToc } from 'components/docs/docs-toc';
+import { DocsSidebar } from 'components/docs/scroll-spy';
 import { SearchModal } from 'components/docs/search-modal';
 import { MainLayout } from 'components/layout/main-layout';
 import { getLatestVersion } from 'lib/utils';
@@ -10,6 +10,7 @@ export const navigation = [
   { name: 'Introduction', href: '/docs' },
   { name: 'Quick Start', href: '/docs/quick-start' },
   { name: 'Features', href: '/docs/features' },
+  { name: 'CLI Reference', href: '/docs/cli' },
   { name: 'Supported Stacks', href: '/docs/supported-stacks' },
   { name: 'MCP Server', href: '/docs/mcp' },
   { name: 'Contributing', href: '/docs/contributing' },
@@ -32,7 +33,7 @@ export default async function DocsLayout({
         <DocsSidebar items={navigation} version={version} />
 
         {/* Main Content Area */}
-        <div className="min-w-0 max-w-[1024px] flex-1 px-[20px] py-[32px] sm:px-[32px] md:px-[80px] md:py-[48px]">
+        <div className="max-w-[1024px] min-w-0 flex-1 px-[20px] py-[32px] sm:px-[32px] md:px-[80px] md:py-[48px]">
           {children}
         </div>
 

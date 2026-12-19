@@ -4,7 +4,7 @@
 
 ## What This Project Is
 
-This is the **marketing and documentation website** for **Voltfast CLI** (`@frizzyondabeat/volt-fast`), a zero-config CLI tool that scaffolds Next.js and React projects by auto-configuring Tailwind CSS, ESLint, Prettier, Shadcn UI, and TypeScript.
+This is the **marketing and documentation website** for **Voltfast CLI** (`@frizzyondabeat/volt-fast`), a zero-config CLI that sets up Tailwind CSS, ESLint, Prettier, Husky, shadcn/ui and tests in existing projects. It supports Next.js, Vite, React Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid (v2, currently on the npm `beta` tag; `latest` is v1, Next.js and Vite only).
 
 - **Live site**: `https://voltfast.vercel.app` (set via `NEXT_PUBLIC_APP_URL` in Vercel)
 - **npm package**: `https://www.npmjs.com/package/@frizzyondabeat/volt-fast`
@@ -42,7 +42,9 @@ app/
     page.tsx              ← /docs — Introduction only
     quick-start/page.tsx  ← /docs/quick-start — with HowTo JSON-LD
     features/page.tsx     ← /docs/features
-    supported-stacks/page.tsx
+    cli/page.tsx          ← /docs/cli — commands, flags, CI mode, exit codes, JSON reports
+    supported-stacks/page.tsx ← table + per-framework cards, generated from lib/frameworks.ts
+    mcp/page.tsx          ← /docs/mcp — MCP server tools
     contributing/page.tsx
 
 components/
@@ -55,12 +57,18 @@ components/
   docs/
     scroll-spy.tsx        ← DocsSidebar — uses usePathname() for active state (NOT IntersectionObserver for main nav)
     docs-toc.tsx          ← Right TOC sidebar — static registry keyed by pathname
+    docs-mobile-nav.tsx   ← Mobile pill nav; scrolls the active page's pill into view
+    beta-notice.tsx       ← Server component: shows the @beta command only while npm `beta` is newer than `latest`
+    command-box.tsx       ← `npx @frizzyondabeat/volt-fast[@tag] <args>` with npm/pnpm/bun copy menu
+    code-block.tsx        ← Labelled <pre> for config/JSON examples
   layout/
     section.tsx
     main-layout.tsx
 
 lib/
-  utils.ts                ← cn(), getLatestVersion() — fetches npm version with 1h Next.js revalidate
+  utils.ts                ← cn(), getLatestVersion(), getBetaVersion() — npm registry with 1h Next.js revalidate
+  frameworks.ts           ← Supported frameworks data (mirrors docs/frameworks.md in the CLI repo) — update both together
+  search-data.ts          ← Static index for the / search modal — add an entry for every new page/section
 
 hooks/
   use-active-section.ts   ← IntersectionObserver scroll tracker (used only by docs-toc right sidebar)
@@ -75,7 +83,7 @@ hooks/
 - **Never** include `process.env.VERCEL_URL` in the fallback chain — it resolves to unstable preview hostnames that get indexed
 
 ### Titles & Descriptions
-- Root default title: `'Voltfast CLI — Zero-Config Next.js & React Setup'` (≤60 chars)
+- Root default title: `'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More'` (≤60 chars)
 - Template: `'%s | Voltfast'`
 - Every page exports its own `metadata` with `title` and `description`
 - Descriptions must be ≤155 chars and contain target keywords (not marketing taglines)
@@ -95,7 +103,7 @@ hooks/
 ### Sitemap
 - File: `app/sitemap.ts`
 - `lastModified` must be **stable ISO date strings** (e.g., `'2025-04-01'`) — **never `new Date()`**
-- Must include every indexable page: homepage, all 5 docs pages, all blog/compare pages when created
+- Must include every indexable page: homepage, all 7 docs pages, all blog/compare pages when created
 - Priority: homepage=1.0, docs=0.8, features/stacks=0.7–0.8, contributing=0.6
 
 ### OG Image
@@ -113,7 +121,9 @@ Docs are **split into individual routes** — NOT a single-page SPA with hash an
 /docs                    → Introduction
 /docs/quick-start        → Quick Start (HowTo JSON-LD)
 /docs/features           → Key Features
+/docs/cli                → CLI Reference
 /docs/supported-stacks   → Supported Stacks
+/docs/mcp                → MCP Server
 /docs/contributing       → Contributing
 ```
 

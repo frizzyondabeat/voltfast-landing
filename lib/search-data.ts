@@ -31,7 +31,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     page: 'Quick Start',
     section: 'Create a New Project',
     keywords:
-      'create next app vite react typescript new project scaffold generate create-next-app',
+      'create project starter create-next-app create-vite create-astro sv create ng new existing project',
     href: '/docs/quick-start#create-project',
   },
   {
@@ -46,108 +46,156 @@ export const SEARCH_INDEX: SearchEntry[] = [
     id: 'qs-server',
     page: 'Quick Start',
     section: 'Start Development Server',
-    keywords:
-      'npm run dev start development server turbopack localhost 3000 ready boot',
+    keywords: 'npm run dev start development server ready doctor',
     href: '/docs/quick-start#start-server',
   },
 
   // Features
   {
+    id: 'feat-frameworks',
+    page: 'Features',
+    section: 'Every Framework, Its Own Way',
+    keywords:
+      'framework detection next.js vite astro nuxt vue sveltekit svelte angular react router remix solid solidstart qwik lit preact official guide',
+    href: '/docs/features#framework-aware',
+  },
+  {
     id: 'feat-tooling',
     page: 'Features',
     section: 'Automatic Tooling',
     keywords:
-      'typescript vitest tailwind config postcss tsconfig automatic zero config file generation',
+      'tailwind css 4 eslint 9 flat config prettier husky commitlint git hooks install configure automatic setup',
     href: '/docs/features#automatic-tooling',
-  },
-  {
-    id: 'feat-practices',
-    page: 'Features',
-    section: 'Best Practices',
-    keywords:
-      'eslint strict rules prettier formatting import order best practices engineering teams',
-    href: '/docs/features#best-practices',
   },
   {
     id: 'feat-lint',
     page: 'Features',
     section: 'Format & Lint',
     keywords:
-      'eslint prettier @typescript-eslint react hooks tailwindcss plugin format lint code style consistency',
+      'eslint typescript-eslint eslint-plugin-react vue svelte astro angular solid prettier import sort prettier-plugin-tailwindcss',
     href: '/docs/features#format-and-lint',
-  },
-  {
-    id: 'feat-scaffold',
-    page: 'Features',
-    section: 'Project Scaffolding',
-    keywords:
-      'scaffolding components custom react hooks hooks useDebounce useFetch project structure nextjs vite',
-    href: '/docs/features#project-scaffolding',
   },
   {
     id: 'feat-shadcn',
     page: 'Features',
     section: 'Shadcn UI Integration',
     keywords:
-      'shadcn radix ui components.json registry accessible production grade component library init',
+      'shadcn ui radix components.json init official next.js vite react router astro',
     href: '/docs/features#shadcn-ui',
   },
   {
     id: 'feat-aliases',
     page: 'Features',
     section: 'TypeScript Path Aliases',
-    keywords:
-      'typescript tsconfig paths aliases @/components imports absolute paths resolve',
+    keywords: 'tsconfig paths alias @/components import shortcut typescript',
     href: '/docs/features#typescript-aliases',
   },
   {
-    id: 'feat-filenames',
+    id: 'feat-fix-filenames',
     page: 'Features',
     section: 'Filename Convention Enforcement',
     keywords:
-      'fix-filenames rename file naming convention kebab-case camelCase PascalCase snake_case ts-morph import export require rewrite',
+      'fix-filenames rename kebab-case camelcase pascalcase snake_case imports alias rewrite convention',
     href: '/docs/features#fix-filenames',
   },
   {
-    id: 'feat-test',
+    id: 'feat-tests',
     page: 'Features',
     section: 'Test Runner Scaffolding',
     keywords:
-      'test vitest jest cypress scaffold runner config example package.json scripts testing',
+      'test vitest jest cypress testing library ng test karma scaffold runner',
     href: '/docs/features#test-scaffolding',
+  },
+  {
+    id: 'feat-doctor',
+    page: 'Features',
+    section: 'Project Health Check',
+    keywords:
+      'doctor health check diagnose missing inconsistent lockfile husky hooks report',
+    href: '/docs/features#doctor',
+  },
+  {
+    id: 'feat-assets',
+    page: 'Features',
+    section: 'Unused Asset Cleanup',
+    keywords:
+      'scan-assets unused images fonts public static delete cleanup favicon',
+    href: '/docs/features#scan-assets',
+  },
+  {
+    id: 'feat-ci',
+    page: 'Features',
+    section: 'Built for CI',
+    keywords:
+      'ci github actions --yes --check --json exit codes non-interactive pipeline',
+    href: '/docs/features#ci',
+  },
+
+  // CLI Reference
+  {
+    id: 'cli-commands',
+    page: 'CLI Reference',
+    section: 'Commands',
+    keywords:
+      'cli reference commands setup test fix-filenames scan-assets doctor flags options',
+    href: '/docs/cli#commands',
+  },
+  {
+    id: 'cli-ci',
+    page: 'CLI Reference',
+    section: 'CI & Automation',
+    keywords:
+      'ci github actions --yes --check non-interactive pipeline automation',
+    href: '/docs/cli#ci',
+  },
+  {
+    id: 'cli-exit',
+    page: 'CLI Reference',
+    section: 'Exit Codes',
+    keywords: 'exit codes 0 1 2 issues usage error failure',
+    href: '/docs/cli#exit-codes',
+  },
+  {
+    id: 'cli-json',
+    page: 'CLI Reference',
+    section: 'JSON Reports',
+    keywords:
+      '--json report schema stdout machine readable findings code severity',
+    href: '/docs/cli#json',
   },
 
   // Supported Stacks
   {
-    id: 'stacks-nextjs',
+    id: 'stacks-overview',
     page: 'Supported Stacks',
-    section: 'Next.js 14+',
+    section: 'Overview',
     keywords:
-      'nextjs 14 15 app router tailwind shadcn typescript eslint stable full scaffolding support',
-    href: '/docs/supported-stacks#next-js-14-',
+      'supported frameworks stacks matrix next.js vite react router remix astro nuxt vue sveltekit svelte angular solidstart solid',
+    href: '/docs/supported-stacks#supported-stacks',
   },
   {
-    id: 'stacks-vite',
+    id: 'stacks-details',
     page: 'Supported Stacks',
-    section: 'React (Vite)',
+    section: 'Framework Details',
     keywords:
-      'react vite tailwind eslint prettier vitest testing stable core engine support',
-    href: '/docs/supported-stacks#react--vite-',
+      'tailwind eslint test runners protected files detected next.js astro nuxt vue sveltekit angular solid react router',
+    href: '/docs/supported-stacks#details',
   },
   {
-    id: 'stacks-astro',
+    id: 'stacks-unknown',
     page: 'Supported Stacks',
-    section: 'Astro',
-    keywords: 'astro eslint prettier planned roadmap coming soon basic tooling',
-    href: '/docs/supported-stacks#astro',
+    section: 'Unknown Frameworks',
+    keywords:
+      'unknown framework qwik lit preact vanilla express ember webpack generic vite no react',
+    href: '/docs/supported-stacks#unknown-frameworks',
   },
   {
-    id: 'stacks-svelte',
+    id: 'stacks-limits',
     page: 'Supported Stacks',
-    section: 'SvelteKit',
+    section: 'Known Limitations',
     keywords:
-      'sveltekit tailwind planned roadmap coming soon project scaffolding',
-    href: '/docs/supported-stacks#sveltekit',
+      'typescript 7 pnpm approve-builds esbuild limitation existing eslint config',
+    href: '/docs/supported-stacks#limitations',
   },
 
   // MCP Server
@@ -212,8 +260,8 @@ export const SEARCH_INDEX: SearchEntry[] = [
     page: 'MCP Server',
     section: 'detect_project',
     keywords:
-      'detect project framework package manager typescript nextjs vite tailwind auto-detect directory inspect',
-    href: '/docs/mcp#tools',
+      'detect project framework package manager typescript nextjs vite astro nuxt sveltekit angular tailwind auto-detect directory inspect',
+    href: '/docs/mcp#detect-project',
   },
   {
     id: 'mcp-tool-plan',
@@ -221,7 +269,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     section: 'plan_setup',
     keywords:
       'plan setup eslint prettier tailwind husky commitlint shadcn config files install command advisory scaffolding',
-    href: '/docs/mcp#tools',
+    href: '/docs/mcp#plan-setup',
   },
   {
     id: 'mcp-tool-test',
@@ -229,7 +277,15 @@ export const SEARCH_INDEX: SearchEntry[] = [
     section: 'plan_test_setup',
     keywords:
       'plan test setup vitest jest cypress runner config scripts package.json advisory test runner scaffold',
-    href: '/docs/mcp#tools',
+    href: '/docs/mcp#plan-test-setup',
+  },
+  {
+    id: 'mcp-tool-doctor',
+    page: 'MCP Server',
+    section: 'doctor_project',
+    keywords:
+      'doctor project health check findings read-only diagnose agent mcp',
+    href: '/docs/mcp#doctor-project',
   },
   {
     id: 'mcp-workflow',

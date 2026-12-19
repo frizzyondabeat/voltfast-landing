@@ -2,9 +2,9 @@ import { ScrollReveal } from 'components/landing/scroll-reveal';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'MCP Server — AI Agent Integration | Voltfast',
+  title: 'MCP Server — AI Agent Integration',
   description:
-    'Use the Voltfast MCP server to scaffold frontend projects with any AI agent. Works with Claude Code, Trae, Cursor, Windsurf, VS Code Copilot, and any MCP-compatible client.',
+    'Let AI agents detect, plan and health-check frontend projects with the Voltfast MCP server. Works with Claude Code, Cursor, Windsurf, VS Code and more.',
   alternates: { canonical: '/docs/mcp' },
   openGraph: {
     title: 'MCP Server — AI Agent Integration | Voltfast',
@@ -31,7 +31,9 @@ const TOOLS = [
 }`,
     output: `{
   packageManager: "npm" | "yarn" | "pnpm" | "bun",
-  detectedTools: string[],   // e.g. ["nextjs", "typescript"]
+  framework:     string,     // e.g. "nextjs", "sveltekit", "generic"
+  frameworkName: string,     // e.g. "SvelteKit"
+  detectedTools: string[],   // e.g. ["sveltekit", "vite", "typescript"]
   hasTypeScript: boolean,
   hasNextjs:     boolean,
   hasVite:       boolean,
@@ -75,7 +77,7 @@ const TOOLS = [
       'Generates a test runner scaffold for Vitest, Jest, or Cypress — including config files, package.json scripts, and the install command. Framework is auto-detected when projectDir is provided.',
     input: `{
   projectDir?: string,                 // auto-detects framework
-  framework?:  "nextjs"|"vite"|"generic",
+  framework?:  string,   // a framework id from detect_project
   runner:      "vitest"|"jest"|"cypress",
   hasTs?:      boolean  // default: true
 }`,
@@ -96,13 +98,36 @@ const TOOLS = [
   notes: string[]
 }`,
   },
+  {
+    id: 'doctor-project',
+    name: 'doctor_project',
+    badge: 'Health check',
+    description:
+      'New in v2. Read-only health check, the same engine as volt-fast doctor: framework, package manager and lockfiles, TypeScript, ESLint, Prettier, Tailwind, test runner, Husky hooks, dependencies, filename convention and unused assets. Each finding has a stable code and, where possible, a fix.',
+    input: `{
+  projectDir:  string,
+  convention?: "KEBAB_CASE" | "PASCAL_CASE"
+             | "CAMEL_CASE" | "SNAKE_CASE"
+}`,
+    output: `{
+  schemaVersion: 1,
+  ok:       boolean,
+  exitCode: 0 | 1,
+  issues: [
+    { code, severity, message, file?, fix? }
+  ],
+  passed:  [ ... ],
+  summary: { errors, warnings, info, passed, ... }
+}`,
+  },
 ];
 
 const STEPS = [
   {
     number: '01',
     title: 'Detect the project',
-    description: 'The agent inspects the project directory to determine the framework and package manager.',
+    description:
+      'The agent inspects the project directory to determine the framework and package manager.',
     lines: [
       { type: 'comment', text: '// agent calls detect_project' },
       { type: 'muted', text: 'tool: detect_project' },
@@ -116,7 +141,8 @@ const STEPS = [
   {
     number: '02',
     title: 'Generate the setup plan',
-    description: 'The agent requests config files and install commands for the desired tooling.',
+    description:
+      'The agent requests config files and install commands for the desired tooling.',
     lines: [
       { type: 'comment', text: '// agent calls plan_setup' },
       { type: 'muted', text: 'tool: plan_setup' },
@@ -131,7 +157,8 @@ const STEPS = [
   {
     number: '03',
     title: 'Apply the plan',
-    description: 'The agent writes the config files and runs the install command returned by the server.',
+    description:
+      'The agent writes the config files and runs the install command returned by the server.',
     lines: [
       { type: 'comment', text: '// agent writes files' },
       { type: 'accent', text: '✔ write  eslint.config.mjs' },
@@ -145,7 +172,8 @@ const STEPS = [
   {
     number: '04',
     title: 'Scaffold tests',
-    description: 'Optionally, the agent scaffolds a test runner with a single call.',
+    description:
+      'Optionally, the agent scaffolds a test runner with a single call.',
     lines: [
       { type: 'comment', text: '// agent calls plan_test_setup' },
       { type: 'muted', text: 'tool: plan_test_setup' },
@@ -168,7 +196,9 @@ function TerminalLine({ line }: { line: (typeof STEPS)[0]['lines'][0] }) {
     accent: 'text-[#b8f600]',
   };
   return (
-    <span className={`font-mono text-[13px] leading-[20px] ${colorMap[line.type] ?? 'text-[#e5e2e1]'}`}>
+    <span
+      className={`font-mono text-[13px] leading-[20px] ${colorMap[line.type] ?? 'text-[#e5e2e1]'}`}
+    >
       {line.text}
     </span>
   );
@@ -177,7 +207,6 @@ function TerminalLine({ line }: { line: (typeof STEPS)[0]['lines'][0] }) {
 export default function McpPage() {
   return (
     <div className="flex w-full flex-col items-start gap-[48px] md:gap-[96px]">
-
       {/* ── Overview ───────────────────────────────────────────── */}
       <ScrollReveal>
         <section
@@ -195,8 +224,7 @@ export default function McpPage() {
             </div>
 
             <h1 className="font-['Space_Grotesk'] text-[34px] leading-[1.1] font-bold tracking-[-1.5px] text-white sm:text-[42px] md:text-[48px] md:tracking-[-3px] lg:text-[60px] lg:leading-[60px]">
-              AI Agent{' '}
-              <span className="text-[#b8f600]">Integration</span>
+              AI Agent <span className="text-[#b8f600]">Integration</span>
             </h1>
 
             <p className="max-w-[640px] text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px]">
@@ -212,19 +240,21 @@ export default function McpPage() {
               Advisory mode
             </span>
             <p className="text-[14px] leading-[22px] text-[#c3caac]">
-              The MCP server <strong className="text-[#e5e2e1]">never writes to disk</strong>.
-              Every tool returns file contents and install commands for the agent
-              to apply — keeping the agent in full control of the filesystem.
+              The MCP server{' '}
+              <strong className="text-[#e5e2e1]">never writes to disk</strong>.
+              Every tool returns file contents and install commands for the
+              agent to apply — keeping the agent in full control of the
+              filesystem.
             </p>
           </div>
 
-          {/* Three tool pills */}
+          {/* Tool pills */}
           <div className="flex flex-wrap gap-[12px]">
             {TOOLS.map((t) => (
               <a
                 key={t.id}
                 href={`#${t.id}`}
-                className="flex items-center gap-[8px] rounded-[6px] border border-white/5 bg-[#1c1b1b] px-[16px] py-[10px] transition-colors hover:border-[rgba(184,246,0,0.2)] hover:bg-[rgba(184,246,0,0.04)] cursor-pointer"
+                className="flex cursor-pointer items-center gap-[8px] rounded-[6px] border border-white/5 bg-[#1c1b1b] px-[16px] py-[10px] transition-colors hover:border-[rgba(184,246,0,0.2)] hover:bg-[rgba(184,246,0,0.04)]"
               >
                 <span className="size-[6px] rounded-full bg-[#b8f600]" />
                 <span className="font-mono text-[13px] text-[#e5e2e1]">
@@ -251,7 +281,6 @@ export default function McpPage() {
           </div>
 
           <div className="flex w-full flex-col gap-[48px]">
-
             {/* Claude Code */}
             <div className="flex w-full flex-col gap-[20px]">
               <div className="flex items-center gap-[12px]">
@@ -263,18 +292,23 @@ export default function McpPage() {
                 </span>
               </div>
               <p className="text-[14px] leading-[22px] text-[#c3caac]">
-                Run this command once to register the server globally — available in every project session.
+                Run this command once to register the server globally —
+                available in every project session.
               </p>
               <div className="w-full overflow-hidden rounded-[8px] border border-white/5 bg-[#0e0e0e]">
                 <div className="flex items-center gap-[8px] border-b border-white/5 px-[24px] py-[14px]">
                   <div className="size-[10px] rounded-full bg-red-500/20" />
                   <div className="size-[10px] rounded-full bg-yellow-500/20" />
                   <div className="size-[10px] rounded-full bg-green-500/20" />
-                  <span className="ml-[8px] font-mono text-[11px] text-[#4b5563]">terminal</span>
+                  <span className="ml-[8px] font-mono text-[11px] text-[#4b5563]">
+                    terminal
+                  </span>
                 </div>
                 <div className="overflow-x-auto p-[24px]">
                   <span className="inline-flex whitespace-nowrap">
-                    <span className="font-mono text-[13px] text-[#b8f600]">$ </span>
+                    <span className="font-mono text-[13px] text-[#b8f600]">
+                      ${' '}
+                    </span>
                     <span className="font-mono text-[13px] text-[#e5e2e1]">
                       claude mcp add --scope user volt-fast npx{' '}
                     </span>
@@ -298,7 +332,8 @@ export default function McpPage() {
                   <code className="rounded-[3px] bg-[#1c1b1b] px-[6px] py-[2px] font-mono text-[12px] text-[#b8f600]">
                     mcpServers
                   </code>{' '}
-                  JSON format. Add the block below to your client&apos;s config file, then restart the IDE.
+                  JSON format. Add the block below to your client&apos;s config
+                  file, then restart the IDE.
                 </p>
               </div>
 
@@ -308,19 +343,27 @@ export default function McpPage() {
                   <div className="size-[10px] rounded-full bg-red-500/20" />
                   <div className="size-[10px] rounded-full bg-yellow-500/20" />
                   <div className="size-[10px] rounded-full bg-green-500/20" />
-                  <span className="ml-[8px] font-mono text-[11px] text-[#4b5563]">mcp config</span>
+                  <span className="ml-[8px] font-mono text-[11px] text-[#4b5563]">
+                    mcp config
+                  </span>
                 </div>
                 <pre className="overflow-x-auto p-[24px] font-mono text-[13px] leading-[22px]">
                   <span className="text-[#4b5563]">{'{\n'}</span>
-                  <span className="text-[#6b7280]">{'  "mcpServers": {\n'}</span>
-                  <span className="text-[#6b7280]">{'    "volt-fast": {\n'}</span>
+                  <span className="text-[#6b7280]">
+                    {'  "mcpServers": {\n'}
+                  </span>
+                  <span className="text-[#6b7280]">
+                    {'    "volt-fast": {\n'}
+                  </span>
                   <span className="text-[#6b7280]">{'      "command": '}</span>
                   <span className="text-[#b8f600]">{'"npx"'}</span>
                   <span className="text-[#6b7280]">{',\n'}</span>
                   <span className="text-[#6b7280]">{'      "args": ['}</span>
                   <span className="text-[#b8f600]">{'"−y"'}</span>
                   <span className="text-[#6b7280]">{', '}</span>
-                  <span className="text-[#b8f600]">{"\"--package=@frizzyondabeat/volt-fast\""}</span>
+                  <span className="text-[#b8f600]">
+                    {'"--package=@frizzyondabeat/volt-fast"'}
+                  </span>
                   <span className="text-[#6b7280]">{', '}</span>
                   <span className="text-[#b8f600]">{'"volt-fast-mcp"'}</span>
                   <span className="text-[#6b7280]">{']\n'}</span>
@@ -366,18 +409,22 @@ export default function McpPage() {
                       {row.client}
                     </span>
                     {row.note && (
-                      <span className="text-[11px] text-[#6b7280]">{row.note}</span>
+                      <span className="text-[11px] text-[#6b7280]">
+                        {row.note}
+                      </span>
                     )}
-                    <span className="break-all font-mono text-[10px] text-[#6b7280]">
+                    <span className="font-mono text-[10px] break-all text-[#6b7280]">
                       <span className="text-[#4b5563]">macOS </span>
                       {row.mac}
                     </span>
-                    <span className="break-all font-mono text-[10px] text-[#6b7280]">
+                    <span className="font-mono text-[10px] break-all text-[#6b7280]">
                       <span className="text-[#4b5563]">Windows </span>
                       {row.win}
                     </span>
                     {row.extra && (
-                      <span className="break-all font-mono text-[10px] text-[#4b5563]">{row.extra}</span>
+                      <span className="font-mono text-[10px] break-all text-[#4b5563]">
+                        {row.extra}
+                      </span>
                     )}
                   </div>
                 ))}
@@ -418,12 +465,16 @@ export default function McpPage() {
                   <div className="size-[10px] rounded-full bg-red-500/20" />
                   <div className="size-[10px] rounded-full bg-yellow-500/20" />
                   <div className="size-[10px] rounded-full bg-green-500/20" />
-                  <span className="ml-[8px] font-mono text-[11px] text-[#4b5563]">.vscode/mcp.json</span>
+                  <span className="ml-[8px] font-mono text-[11px] text-[#4b5563]">
+                    .vscode/mcp.json
+                  </span>
                 </div>
                 <pre className="overflow-x-auto p-[24px] font-mono text-[13px] leading-[22px]">
                   <span className="text-[#4b5563]">{'{\n'}</span>
                   <span className="text-[#6b7280]">{'  "servers": {\n'}</span>
-                  <span className="text-[#6b7280]">{'    "volt-fast": {\n'}</span>
+                  <span className="text-[#6b7280]">
+                    {'    "volt-fast": {\n'}
+                  </span>
                   <span className="text-[#6b7280]">{'      "type": '}</span>
                   <span className="text-[#b8f600]">{'"stdio"'}</span>
                   <span className="text-[#6b7280]">{',\n'}</span>
@@ -433,7 +484,9 @@ export default function McpPage() {
                   <span className="text-[#6b7280]">{'      "args": ['}</span>
                   <span className="text-[#b8f600]">{'"−y"'}</span>
                   <span className="text-[#6b7280]">{', '}</span>
-                  <span className="text-[#b8f600]">{"\"--package=@frizzyondabeat/volt-fast\""}</span>
+                  <span className="text-[#b8f600]">
+                    {'"--package=@frizzyondabeat/volt-fast"'}
+                  </span>
                   <span className="text-[#6b7280]">{', '}</span>
                   <span className="text-[#b8f600]">{'"volt-fast-mcp"'}</span>
                   <span className="text-[#6b7280]">{']\n'}</span>
@@ -444,10 +497,10 @@ export default function McpPage() {
                 <div className="h-[3px] w-full bg-gradient-to-r from-[#b8f600] to-transparent" />
               </div>
               <p className="text-[12px] leading-[18px] text-[#4b5563]">
-                Requires VS Code ≥ 1.99 with the GitHub Copilot extension and MCP support enabled in settings.
+                Requires VS Code ≥ 1.99 with the GitHub Copilot extension and
+                MCP support enabled in settings.
               </p>
             </div>
-
           </div>
         </section>
       </ScrollReveal>
@@ -467,8 +520,9 @@ export default function McpPage() {
           </div>
 
           <p className="max-w-[560px] text-[16px] leading-[26px] text-[#c3caac]">
-            Three tools cover the full setup lifecycle — detect, plan, apply.
-            All inputs are validated with Zod schemas.
+            Four tools cover the setup lifecycle: detect, plan, apply, and
+            check. All inputs are validated with Zod schemas, and every
+            framework Voltfast supports works through them.
           </p>
 
           <div className="flex w-full flex-col gap-[32px]">
@@ -476,7 +530,7 @@ export default function McpPage() {
               <div
                 key={tool.id}
                 id={tool.id}
-                className="flex w-full flex-col gap-[24px] rounded-[16px] border border-white/5 bg-[#1c1b1b] p-[20px] md:p-[32px]"
+                className="flex w-full scroll-mt-[128px] flex-col gap-[24px] rounded-[16px] border border-white/5 bg-[#1c1b1b] p-[20px] md:scroll-mt-[96px] md:p-[32px]"
               >
                 {/* Tool header */}
                 <div className="flex flex-wrap items-center gap-[12px]">
@@ -572,7 +626,6 @@ export default function McpPage() {
           </div>
         </section>
       </ScrollReveal>
-
     </div>
   );
 }
