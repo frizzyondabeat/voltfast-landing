@@ -60,6 +60,56 @@ const TOC_BY_PATH: Record<string, TocItem[]> = {
   '/docs/contributing': [
     { name: 'Contribution Workflow', href: '/docs/contributing#contributing' },
   ],
+  // v1.3 docs (frozen copy of the pre-v2 pages)
+  '/docs/v1': [{ name: 'Introduction', href: '/docs/v1#introduction' }],
+  '/docs/v1/quick-start': [
+    {
+      name: 'Create a New Project',
+      href: '/docs/v1/quick-start#create-project',
+    },
+    { name: 'Initialize Voltfast', href: '/docs/v1/quick-start#initialize' },
+    { name: 'Start Dev Server', href: '/docs/v1/quick-start#start-server' },
+  ],
+  '/docs/v1/features': [
+    { name: 'Automatic Tooling', href: '/docs/v1/features#automatic-tooling' },
+    { name: 'Best Practices', href: '/docs/v1/features#best-practices' },
+    { name: 'Format & Lint', href: '/docs/v1/features#format-and-lint' },
+    {
+      name: 'Project Scaffolding',
+      href: '/docs/v1/features#project-scaffolding',
+    },
+    { name: 'Shadcn UI', href: '/docs/v1/features#shadcn-ui' },
+    {
+      name: 'TypeScript Aliases',
+      href: '/docs/v1/features#typescript-aliases',
+    },
+    {
+      name: 'Filename Convention Enforcement',
+      href: '/docs/v1/features#fix-filenames',
+    },
+    {
+      name: 'Test Runner Scaffolding',
+      href: '/docs/v1/features#test-scaffolding',
+    },
+  ],
+  '/docs/v1/supported-stacks': [
+    { name: 'Next.js 14+', href: '/docs/supported-stacks#next-js-14-' },
+    { name: 'React (Vite)', href: '/docs/v1/supported-stacks#react--vite-' },
+    { name: 'Astro', href: '/docs/v1/supported-stacks#astro' },
+    { name: 'SvelteKit', href: '/docs/v1/supported-stacks#sveltekit' },
+  ],
+  '/docs/v1/mcp': [
+    { name: 'Overview', href: '/docs/v1/mcp#overview' },
+    { name: 'Installation', href: '/docs/v1/mcp#installation' },
+    { name: 'Tools Reference', href: '/docs/v1/mcp#tools' },
+    { name: 'Agent Workflow', href: '/docs/v1/mcp#workflow' },
+  ],
+  '/docs/v1/contributing': [
+    {
+      name: 'Contribution Workflow',
+      href: '/docs/v1/contributing#contributing',
+    },
+  ],
 };
 
 export function DocsToc({ version }: { version: string }) {

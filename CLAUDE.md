@@ -46,6 +46,7 @@ app/
     supported-stacks/page.tsx ← table + per-framework cards, generated from lib/frameworks.ts
     mcp/page.tsx          ← /docs/mcp — MCP server tools
     contributing/page.tsx
+    v1/                   ← frozen v1.3 docs (noindex) — see Docs Architecture › Versions
 
 components/
   landing/
@@ -58,6 +59,7 @@ components/
     scroll-spy.tsx        ← DocsSidebar — uses usePathname() for active state (NOT IntersectionObserver for main nav)
     docs-toc.tsx          ← Right TOC sidebar — static registry keyed by pathname
     docs-mobile-nav.tsx   ← Mobile pill nav; scrolls the active page's pill into view
+    version-switcher.tsx  ← v2/v1 toggle in the sidebar and mobile nav
     beta-notice.tsx       ← Server component: shows the @beta command only while npm `beta` is newer than `latest`
     command-box.tsx       ← `npx @frizzyondabeat/volt-fast[@tag] <args>` with npm/pnpm/bun copy menu
     code-block.tsx        ← Labelled <pre> for config/JSON examples
@@ -126,6 +128,15 @@ Docs are **split into individual routes** — NOT a single-page SPA with hash an
 /docs/mcp                → MCP Server
 /docs/contributing       → Contributing
 ```
+
+### Versions
+
+- `/docs/*` documents the current major (v2). `/docs/v1/*` is a **frozen copy** of the v1.3 docs; don't add features to it, only fix errors.
+- Nav, prefixes and the page-matching rule live in `lib/docs-versions.ts`; add a page to a version's `nav` there and it appears in the sidebar, the mobile nav and the version switcher.
+- The switcher (`components/docs/version-switcher.tsx`) links to the same page in the other version, or that version's introduction when the page doesn't exist there.
+- `app/docs/v1/layout.tsx` adds the "reading v1.3" banner and `noindex, follow`; v1 pages stay out of the sitemap and search index. Each v1 page still sets its own canonical.
+- TOC entries for v1 pages are under `/docs/v1/...` keys in `docs-toc.tsx`.
+- When a future v3 ships, freeze the current pages under `/docs/v2` the same way.
 
 **Why**: Hash routes (`/docs#quick-start`) are not indexed as separate pages. Each sub-route gets its own title, description, canonical, and can rank independently in Google.
 

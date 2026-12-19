@@ -1,17 +1,23 @@
 'use client';
 
-import type { NavItem } from './scroll-spy';
+import { VersionSwitcher } from './version-switcher';
+import {
+  DOCS_VERSIONS,
+  type VersionLabels,
+  versionForPath,
+} from 'lib/docs-versions';
 import { cn } from 'lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 interface DocsMobileNavProps {
-  items: NavItem[];
+  labels: VersionLabels;
 }
 
-export function DocsMobileNav({ items }: DocsMobileNavProps) {
+export function DocsMobileNav({ labels }: DocsMobileNavProps) {
   const pathname = usePathname();
+  const items = DOCS_VERSIONS[versionForPath(pathname)].nav;
   const activeRef = useRef<HTMLAnchorElement>(null);
 
   // The row scrolls sideways; keep the current page's pill in view.
@@ -19,18 +25,20 @@ export function DocsMobileNav({ items }: DocsMobileNavProps) {
     activeRef.current?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }, [pathname]);
 
-  const isActive = (href: string) =>
-    href === '/docs'
-      ? pathname === '/docs'
-      : pathname === href || pathname.startsWith(href + '/');
+  const isActive = (href: string) => pathname === href;
 
   return (
     <nav
       aria-label="Docs section navigation"
-      className="sticky top-[64px] z-40 w-full border-b border-white/5 bg-[#131313]/95 backdrop-blur-md md:hidden"
+      className="sticky top-[64px] z-40 flex w-full items-center border-b border-white/5 bg-[#131313]/95 backdrop-blur-md md:hidden"
     >
+      {/* Version toggle stays put; only the page pills scroll. */}
+      <div className="flex shrink-0 items-center gap-[10px] py-[10px] pr-[4px] pl-[16px]">
+        <VersionSwitcher labels={labels} compact />
+        <span aria-hidden className="h-[16px] w-px bg-white/10" />
+      </div>
       <div
-        className="flex w-full items-center gap-[6px] overflow-x-auto px-[16px] py-[10px]"
+        className="flex min-w-0 flex-1 items-center gap-[6px] overflow-x-auto py-[10px] pr-[16px] pl-[6px]"
         style={
           {
             scrollbarWidth: 'none',
