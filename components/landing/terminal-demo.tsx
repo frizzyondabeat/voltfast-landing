@@ -48,6 +48,7 @@ const TERMINAL_STEPS = [
       eslint-plugin-react eslint-plugin-react-hooks @next/eslint-plugin-next
       eslint-plugin-check-file typescript-eslint eslint-config-prettier prettier
       @trivago/prettier-plugin-sort-imports prettier-plugin-tailwindcss husky
+      lint-staged
     </p>
   </div>,
   <div key="7" className="mb-4 flex gap-2">

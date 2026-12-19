@@ -67,7 +67,7 @@ const TOOLS = [
   configs: [
     { path: string, content: string }
   ],
-  notes: string[]  // manual steps (shadcn, husky init)
+  notes: string[]  // manual steps (shadcn, husky prepare script, test scripts)
 }`,
   },
   {
