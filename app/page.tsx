@@ -1,3 +1,4 @@
+import { getV2Release } from 'lib/utils';
 import { IgnitionSequence } from '@/components/landing/ignition-sequence';
 import { CTA } from 'components/landing/cta';
 import { Features } from 'components/landing/features';
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   },
 };
 
-const faqJsonLd = {
+/** FAQ structured data; `pkg` is the package spec the commands run. */
+const faqJsonLd = (pkg: string) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
@@ -33,7 +35,7 @@ const faqJsonLd = {
       name: 'How do I install and use Voltfast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Run "npx @frizzyondabeat/volt-fast setup" (or "pnpx @frizzyondabeat/volt-fast setup" / "bunx @frizzyondabeat/volt-fast setup") inside your project. Voltfast detects your framework and configures the tooling for it. Add --yes to skip the prompts, for example in CI.',
+        text: `Run "npx ${pkg} setup" (or "pnpx ${pkg} setup" / "bunx ${pkg} setup") inside your project. Voltfast detects your framework and configures the tooling for it. Add --yes to skip the prompts, for example in CI.`,
       },
     },
     {
@@ -41,7 +43,7 @@ const faqJsonLd = {
       name: 'What frameworks does Voltfast support?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Voltfast supports Next.js, Vite (React), React Router and Remix v2, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid. Support beyond Next.js and Vite is in the v2 beta (npx @frizzyondabeat/volt-fast@beta setup). Other frameworks, like Qwik or Lit, get a safe framework-neutral setup.',
+        text: `Voltfast supports Next.js, Vite (React), React Router and Remix v2, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid. Run "npx ${pkg} setup" in any of them. Other frameworks, like Qwik or Lit, get a safe framework-neutral setup.`,
       },
     },
     {
@@ -73,7 +75,7 @@ const faqJsonLd = {
       name: 'Can Voltfast rename my files to match a naming convention?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Run "npx @frizzyondabeat/volt-fast fix-filenames" to scan a project and rename every source file to kebab-case, camelCase, PascalCase, or snake_case, rewriting every import, export, and require that points at the renamed files. Files your framework needs by name, like Next.js page.tsx or SvelteKit +page.svelte, are never renamed, and alias imports and imports inside .vue, .svelte and .astro files are rewritten too.',
+        text: `Yes. Run "npx ${pkg} fix-filenames" to scan a project and rename every source file to kebab-case, camelCase, PascalCase, or snake_case, rewriting every import, export, and require that points at the renamed files. Files your framework needs by name, like Next.js page.tsx or SvelteKit +page.svelte, are never renamed, and alias imports and imports inside .vue, .svelte and .astro files are rewritten too.`,
       },
     },
     {
@@ -85,15 +87,17 @@ const faqJsonLd = {
       },
     },
   ],
-};
+});
 
-export default function Home() {
+export default async function Home() {
+  // v2 commands carry @beta until 2.0.0 is on npm's latest tag.
+  const { pkg } = await getV2Release();
   return (
     <>
       <ScrollNavbar />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(pkg)) }}
       />
       <HomeClient>
         <MainLayout>
@@ -104,16 +108,16 @@ export default function Home() {
             <TechStack />
           </ScrollReveal>
           <ScrollReveal>
-            <TerminalDemo />
+            <TerminalDemo pkg={pkg} />
           </ScrollReveal>
           <ScrollReveal>
             <Features />
           </ScrollReveal>
           <ScrollReveal>
-            <IgnitionSequence />
+            <IgnitionSequence pkg={pkg} />
           </ScrollReveal>
           <ScrollReveal>
-            <CTA />
+            <CTA pkg={pkg} />
           </ScrollReveal>
         </MainLayout>
       </HomeClient>

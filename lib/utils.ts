@@ -20,7 +20,7 @@ export async function getLatestVersion() {
 
     const data = await res.json();
     return data.version || '0.1.0';
-  } catch (error) {
+  } catch {
     return '0.1.0';
   }
 }
@@ -29,15 +29,20 @@ export async function getLatestVersion() {
  * prerelease of the next major, say). Null once the stable release catches
  * up, so beta notices disappear by themselves. */
 export async function getBetaVersion(): Promise<string | null> {
+  const tags = await getDistTags();
+  if (!tags?.beta || !tags.latest) return null;
+  return compareCore(tags.beta, tags.latest) > 0 ? tags.beta : null;
+}
+
+/** npm's dist-tags for the package, or null when the registry can't be read. */
+async function getDistTags(): Promise<{ latest?: string; beta?: string } | null> {
   try {
     const res = await fetch(
       'https://registry.npmjs.org/-/package/@frizzyondabeat/volt-fast/dist-tags',
       { next: { revalidate: 3600 } }
     );
     if (!res.ok) return null;
-    const tags: { latest?: string; beta?: string } = await res.json();
-    if (!tags.beta || !tags.latest) return null;
-    return compareCore(tags.beta, tags.latest) > 0 ? tags.beta : null;
+    return await res.json();
   } catch {
     return null;
   }
@@ -55,12 +60,17 @@ export interface V2Release {
   pkg: string;
 }
 
-/** Where the v2 rollout stands, so v2 docs show commands that install v2. */
+/** Where the v2 rollout stands, so v2 docs show commands that install v2.
+ * When npm can't be read, commands keep `@beta`: it installs v2 both during
+ * the beta and after it, while the plain package would install v1 today. */
 export async function getV2Release(): Promise<V2Release> {
-  const [latest, newerBeta] = await Promise.all([
-    getLatestVersion(),
-    getBetaVersion(),
-  ]);
+  const tags = await getDistTags();
+  if (!tags?.latest) {
+    return { latest: 'unknown', beta: null, inBeta: true, pkg: `${PACKAGE}@beta` };
+  }
+  const { latest } = tags;
+  const newerBeta =
+    tags.beta && compareCore(tags.beta, latest) > 0 ? tags.beta : null;
   const beta =
     latest.startsWith('1.') && newerBeta?.startsWith('2.') ? newerBeta : null;
   return {

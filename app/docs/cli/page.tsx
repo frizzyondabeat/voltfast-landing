@@ -38,7 +38,7 @@ const COMMANDS: Command[] = [
     id: 'setup',
     name: 'setup',
     summary:
-      'Installs and configures Tailwind CSS, ESLint, Prettier, Husky, Commitlint and (where officially supported) shadcn/ui, the way your framework’s guide does it.',
+      'Installs and configures Tailwind CSS, ESLint, Prettier, Husky, Commitlint and (where officially supported) shadcn/ui, the way your framework’s guide does it. The pre-commit hook lints (and optionally formats) only the files you commit, through lint-staged. Running the same setup again changes nothing; choosing more tools later adds only those. It stops before installing anything (exit 2) when finishing would break the project: no valid package.json, a legacy .eslintrc, or Tailwind 3.',
     example: 'setup',
     flags: [
       [
@@ -86,7 +86,7 @@ const COMMANDS: Command[] = [
     id: 'fix-filenames',
     name: 'fix-filenames',
     summary:
-      'Renames source files to one convention and rewrites every import that points at them, including alias imports (@/…, #lib/…, ~/…) and imports inside .vue, .svelte and .astro files. Files your framework needs by name, like Next.js page.tsx or SvelteKit +page.svelte, are never renamed.',
+      'Renames source files to one convention and rewrites every reference to them in its original style: imports (including alias imports and .js imports of .ts files), test mocks, ?raw imports, imports inside .vue, .svelte and .astro files, and paths in index.html, package.json and tsconfig.json. Renames that would make an import ambiguous are skipped, and case-only renames are recorded in git. Files your framework needs by name, like Next.js page.tsx or SvelteKit +page.svelte, are never renamed.',
     example: 'fix-filenames --convention kebab-case',
     flags: [
       [
@@ -108,7 +108,7 @@ const COMMANDS: Command[] = [
     id: 'scan-assets',
     name: 'scan-assets',
     summary:
-      'Finds images, fonts and other files in public/, static/ or assets/ that no source file references, and can delete them. favicon.ico and apple-touch-icon files are always kept.',
+      'Finds images, fonts and other files in public/, static/ or assets/ that no source file references, and can delete them. Names match whole, URL-encoded references count, and anything a template string like `/${name}.png` could load is kept for review, never deleted. favicon.ico and apple-touch-icon files are always kept.',
     example: 'scan-assets --dry-run',
     flags: [
       [

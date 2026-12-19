@@ -8,10 +8,11 @@ import * as React from 'react';
 type PackageManager = 'npm' | 'pnpm' | 'bun';
 
 export function CopyCommand({
-  command,
+  pkg = '@frizzyondabeat/volt-fast',
   className,
 }: {
-  command: string; // The base string format provided originally, not used anymore with this change
+  /** The package spec to run, e.g. `@frizzyondabeat/volt-fast@beta`. */
+  pkg?: string;
   className?: string;
 }) {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -22,9 +23,9 @@ export function CopyCommand({
   const dropdownRef = React.useRef<HTMLDivElement>(null);
 
   const commands = {
-    npm: 'npx @frizzyondabeat/volt-fast setup',
-    pnpm: 'pnpx @frizzyondabeat/volt-fast setup',
-    bun: 'bunx @frizzyondabeat/volt-fast setup',
+    npm: `npx ${pkg} setup`,
+    pnpm: `pnpx ${pkg} setup`,
+    bun: `bunx ${pkg} setup`,
   };
 
   React.useEffect(() => {

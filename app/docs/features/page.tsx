@@ -42,7 +42,7 @@ const FEATURES: Feature[] = [
     id: 'automatic-tooling',
     title: 'Automatic Tooling',
     description:
-      'Installs Tailwind CSS 4, ESLint 9 (flat config), Prettier, Husky git hooks and Commitlint with your package manager, and writes every config file, so you never hand-edit a postcss.config or eslint.config again.',
+      'Installs Tailwind CSS 4, ESLint 9 (flat config), Prettier, Husky git hooks (lint-staged on the files you commit) and Commitlint with your package manager, and writes every config file, so you never hand-edit a postcss.config or eslint.config again. Safe to run again.',
     command: 'setup',
   },
   {
