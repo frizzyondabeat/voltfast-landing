@@ -27,7 +27,8 @@ export async function GET() {
             left: 0,
             width: '4px',
             height: '100%',
-            background: 'linear-gradient(to bottom, #b8f600, rgba(184,246,0,0))',
+            background:
+              'linear-gradient(to bottom, #b8f600, rgba(184,246,0,0))',
           }}
         />
 
@@ -92,8 +93,8 @@ export async function GET() {
               maxWidth: '680px',
             }}
           >
-            Zero-config scaffold for Next.js &amp; React. Tailwind, ESLint,
-            Prettier — wired up in seconds.
+            Tailwind, ESLint, Prettier and git hooks, wired up for Next.js,
+            Vite, Astro, SvelteKit, Angular and more in one command.
           </span>
         </div>
 

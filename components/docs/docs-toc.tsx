@@ -11,29 +11,45 @@ interface TocItem {
 }
 
 const TOC_BY_PATH: Record<string, TocItem[]> = {
-  '/docs': [
-    { name: 'Introduction', href: '/docs#introduction' },
-  ],
+  '/docs': [{ name: 'Introduction', href: '/docs#introduction' }],
   '/docs/quick-start': [
     { name: 'Create a New Project', href: '/docs/quick-start#create-project' },
     { name: 'Initialize Voltfast', href: '/docs/quick-start#initialize' },
     { name: 'Start Dev Server', href: '/docs/quick-start#start-server' },
+    { name: 'Next Steps', href: '/docs/quick-start#next-steps' },
   ],
   '/docs/features': [
+    { name: 'Every Framework', href: '/docs/features#framework-aware' },
     { name: 'Automatic Tooling', href: '/docs/features#automatic-tooling' },
-    { name: 'Best Practices', href: '/docs/features#best-practices' },
     { name: 'Format & Lint', href: '/docs/features#format-and-lint' },
-    { name: 'Project Scaffolding', href: '/docs/features#project-scaffolding' },
     { name: 'Shadcn UI', href: '/docs/features#shadcn-ui' },
     { name: 'TypeScript Aliases', href: '/docs/features#typescript-aliases' },
-    { name: 'Filename Convention Enforcement', href: '/docs/features#fix-filenames' },
-    { name: 'Test Runner Scaffolding', href: '/docs/features#test-scaffolding' },
+    {
+      name: 'Filename Convention Enforcement',
+      href: '/docs/features#fix-filenames',
+    },
+    {
+      name: 'Test Runner Scaffolding',
+      href: '/docs/features#test-scaffolding',
+    },
+    { name: 'Project Health Check', href: '/docs/features#doctor' },
+    { name: 'Unused Asset Cleanup', href: '/docs/features#scan-assets' },
+    { name: 'Built for CI', href: '/docs/features#ci' },
+  ],
+  '/docs/cli': [
+    { name: 'Commands', href: '/docs/cli#commands' },
+    { name: 'CI & Automation', href: '/docs/cli#ci' },
+    { name: 'Exit Codes', href: '/docs/cli#exit-codes' },
+    { name: 'JSON Reports', href: '/docs/cli#json' },
   ],
   '/docs/supported-stacks': [
-    { name: 'Next.js 14+', href: '/docs/supported-stacks#next-js-14-' },
-    { name: 'React (Vite)', href: '/docs/supported-stacks#react--vite-' },
-    { name: 'Astro', href: '/docs/supported-stacks#astro' },
-    { name: 'SvelteKit', href: '/docs/supported-stacks#sveltekit' },
+    { name: 'Overview', href: '/docs/supported-stacks#supported-stacks' },
+    { name: 'Framework Details', href: '/docs/supported-stacks#details' },
+    {
+      name: 'Unknown Frameworks',
+      href: '/docs/supported-stacks#unknown-frameworks',
+    },
+    { name: 'Known Limitations', href: '/docs/supported-stacks#limitations' },
   ],
   '/docs/mcp': [
     { name: 'Overview', href: '/docs/mcp#overview' },
@@ -43,6 +59,56 @@ const TOC_BY_PATH: Record<string, TocItem[]> = {
   ],
   '/docs/contributing': [
     { name: 'Contribution Workflow', href: '/docs/contributing#contributing' },
+  ],
+  // v1.3 docs (frozen copy of the pre-v2 pages)
+  '/docs/v1': [{ name: 'Introduction', href: '/docs/v1#introduction' }],
+  '/docs/v1/quick-start': [
+    {
+      name: 'Create a New Project',
+      href: '/docs/v1/quick-start#create-project',
+    },
+    { name: 'Initialize Voltfast', href: '/docs/v1/quick-start#initialize' },
+    { name: 'Start Dev Server', href: '/docs/v1/quick-start#start-server' },
+  ],
+  '/docs/v1/features': [
+    { name: 'Automatic Tooling', href: '/docs/v1/features#automatic-tooling' },
+    { name: 'Best Practices', href: '/docs/v1/features#best-practices' },
+    { name: 'Format & Lint', href: '/docs/v1/features#format-and-lint' },
+    {
+      name: 'Project Scaffolding',
+      href: '/docs/v1/features#project-scaffolding',
+    },
+    { name: 'Shadcn UI', href: '/docs/v1/features#shadcn-ui' },
+    {
+      name: 'TypeScript Aliases',
+      href: '/docs/v1/features#typescript-aliases',
+    },
+    {
+      name: 'Filename Convention Enforcement',
+      href: '/docs/v1/features#fix-filenames',
+    },
+    {
+      name: 'Test Runner Scaffolding',
+      href: '/docs/v1/features#test-scaffolding',
+    },
+  ],
+  '/docs/v1/supported-stacks': [
+    { name: 'Next.js 14+', href: '/docs/v1/supported-stacks#next-js-14-' },
+    { name: 'React (Vite)', href: '/docs/v1/supported-stacks#react-vite-' },
+    { name: 'Astro', href: '/docs/v1/supported-stacks#astro' },
+    { name: 'SvelteKit', href: '/docs/v1/supported-stacks#sveltekit' },
+  ],
+  '/docs/v1/mcp': [
+    { name: 'Overview', href: '/docs/v1/mcp#overview' },
+    { name: 'Installation', href: '/docs/v1/mcp#installation' },
+    { name: 'Tools Reference', href: '/docs/v1/mcp#tools' },
+    { name: 'Agent Workflow', href: '/docs/v1/mcp#workflow' },
+  ],
+  '/docs/v1/contributing': [
+    {
+      name: 'Contribution Workflow',
+      href: '/docs/v1/contributing#contributing',
+    },
   ],
 };
 
@@ -98,7 +164,9 @@ export function DocsToc({ version }: { version: string }) {
 
       <button
         type="button"
-        onClick={() => window.dispatchEvent(new CustomEvent('open-docs-search'))}
+        onClick={() =>
+          window.dispatchEvent(new CustomEvent('open-docs-search'))
+        }
         className="flex w-full flex-col gap-[8px] rounded-[8px] border border-[rgba(184,246,0,0.1)] bg-[rgba(184,246,0,0.05)] p-[24px] text-left transition-colors hover:border-[rgba(184,246,0,0.25)] hover:bg-[rgba(184,246,0,0.08)]"
         aria-label="Open documentation search"
       >

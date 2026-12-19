@@ -1,6 +1,12 @@
 'use client';
 
+import { VersionSwitcher } from './version-switcher';
 import { motion } from 'framer-motion';
+import {
+  DOCS_VERSIONS,
+  type VersionLabels,
+  versionForPath,
+} from 'lib/docs-versions';
 import { cn } from 'lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -11,19 +17,16 @@ export interface NavItem {
 }
 
 interface DocsSidebarProps {
-  items: NavItem[];
-  version: string;
+  labels: VersionLabels;
 }
 
-export function DocsSidebar({ items, version }: DocsSidebarProps) {
+export function DocsSidebar({ labels }: DocsSidebarProps) {
   const pathname = usePathname();
+  const docsVersion = DOCS_VERSIONS[versionForPath(pathname)];
+  const items = docsVersion.nav;
 
-  const isActive = (href: string) => {
-    if (href === '/docs') {
-      return pathname === '/docs';
-    }
-    return pathname === href || pathname.startsWith(href + '/');
-  };
+  // Exact match: every docs page is one level below its version's prefix.
+  const isActive = (href: string) => pathname === href;
 
   return (
     <aside className="sticky top-[64px] hidden h-[calc(100vh-64px)] w-[256px] shrink-0 flex-col self-start overflow-y-auto border-r border-white/5 bg-[#1c1b1b] py-[32px] md:flex">
@@ -31,9 +34,7 @@ export function DocsSidebar({ items, version }: DocsSidebarProps) {
         <h3 className="font-['Space_Grotesk'] text-[18px] leading-[28px] font-bold text-[#bfff00]">
           Documentation
         </h3>
-        <p className="font-mono text-[12px] leading-[16px] text-[#6b7280]">
-          v{version}
-        </p>
+        <VersionSwitcher labels={labels} className="mt-[16px]" />
       </div>
 
       <nav className="flex flex-1 flex-col gap-[4px] px-[8px]">

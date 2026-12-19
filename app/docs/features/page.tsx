@@ -1,24 +1,26 @@
+import { BetaNotice } from 'components/docs/beta-notice';
 import { ScrollReveal } from 'components/landing/scroll-reveal';
 import { CopyButton } from 'components/ui/copy-button';
+import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
+
+const DESCRIPTION =
+  'Voltfast configures Tailwind CSS, ESLint, Prettier, Husky, shadcn/ui and tests for 11 frameworks, renames files safely, finds unused assets and runs in CI.';
 
 export const metadata: Metadata = {
   title: 'Features — What Voltfast CLI Configures',
-  description:
-    'Voltfast automatically configures Tailwind CSS, ESLint, Prettier, Shadcn UI, TypeScript path aliases & Vitest for Next.js and React projects in one command, and can enforce a consistent filename convention across your codebase.',
+  description: DESCRIPTION,
   alternates: {
     canonical: '/docs/features',
   },
   openGraph: {
     title: 'Features — What Voltfast CLI Configures | Voltfast',
-    description:
-      'Automatic Tailwind CSS, ESLint, Prettier, TypeScript aliases, Shadcn UI & filename convention enforcement — all in one command.',
+    description: DESCRIPTION,
     url: '/docs/features',
   },
   twitter: {
     title: 'Features — What Voltfast CLI Configures | Voltfast',
-    description:
-      'Automatic Tailwind CSS, ESLint, Prettier, TypeScript aliases, Shadcn UI & filename convention enforcement — all in one command.',
+    description: DESCRIPTION,
   },
 };
 
@@ -31,58 +33,76 @@ type Feature = {
 
 const FEATURES: Feature[] = [
   {
+    id: 'framework-aware',
+    title: 'Every Framework, Its Own Way',
+    description:
+      'Detects Next.js, Vite, React Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart or Solid and follows that framework’s official guides: the right Tailwind integration, its ESLint plugin, Prettier support for its component files and its recommended test runner. Other frameworks get a safe, framework-neutral setup.',
+  },
+  {
     id: 'automatic-tooling',
     title: 'Automatic Tooling',
     description:
-      'Instantly configures TypeScript, Vitest, and Tailwind with zero manual file creation required. Voltfast writes every config file so you never have to touch a tsconfig or postcss.config again.',
-  },
-  {
-    id: 'best-practices',
-    title: 'Best Practices',
-    description:
-      'Built-in patterns used by high-performance engineering teams at scale. Strict ESLint rules, enforced Prettier formatting, and consistent import ordering across your entire codebase.',
+      'Installs Tailwind CSS 4, ESLint 9 (flat config), Prettier, Husky git hooks and Commitlint with your package manager, and writes every config file, so you never hand-edit a postcss.config or eslint.config again.',
+    command: 'setup',
   },
   {
     id: 'format-and-lint',
     title: 'Format & Lint',
     description:
-      'Aggressive linting rules that ensure code consistency across distributed teams. Includes @typescript-eslint/parser, eslint-plugin-react, eslint-plugin-react-hooks, and prettier-plugin-tailwindcss.',
-  },
-  {
-    id: 'project-scaffolding',
-    title: 'Project Scaffolding',
-    description:
-      'Generates a ready-to-use project structure with pre-built custom React hooks included. Supports Next.js 14+ App Router and React Vite projects out of the box.',
+      'typescript-eslint, your framework’s ESLint plugin (React, Vue, Svelte, Astro, Angular or Solid), a filename-convention rule, and Prettier with import sorting and prettier-plugin-tailwindcss. Existing configs are kept.',
   },
   {
     id: 'shadcn-ui',
     title: 'Shadcn UI Integration',
     description:
-      'Automatically initializes Shadcn UI with Radix UI primitives, writes components.json, and configures the component registry — ready for accessible, production-grade UI immediately.',
+      'Sets up the import alias and runs shadcn init on frameworks shadcn/ui officially supports: Next.js, Vite, React Router and Astro. It is opt-in, because shadcn’s installer is interactive.',
+    command: 'setup --tools shadcn',
   },
   {
     id: 'typescript-aliases',
     title: 'TypeScript Path Aliases',
     description:
-      'Updates tsconfig.json with sensible import aliases so you can import from @/components instead of ../../../../components across your entire project.',
+      'Adds an @/* import alias to tsconfig.json (pointing at src/, or app/ for React Router) so you can import from @/components instead of ../../../components.',
   },
   {
     id: 'fix-filenames',
     title: 'Filename Convention Enforcement',
     description:
-      'Scans your source tree and renames every file to match kebab-case, camelCase, PascalCase, or snake_case, then rewrites every import, export, and require pointing at it via ts-morph. Next.js reserved filenames like page.tsx and layout.tsx are always left untouched, and CSS/SCSS files are always kebab-cased regardless of your chosen convention.',
+      'Renames every source file to kebab-case, camelCase, PascalCase or snake_case and rewrites every import that pointed at it, including alias imports and imports inside .vue, .svelte and .astro files. Files your framework needs by name (Next.js page.tsx, SvelteKit +page.svelte, Nuxt pages/) are never renamed.',
     command: 'fix-filenames',
   },
   {
     id: 'test-scaffolding',
     title: 'Test Runner Scaffolding',
     description:
-      'Scaffolds a Vitest or Jest test runner for Next.js, Vite, or a generic project, following the official testing guide for your framework. Writes the runner config, an example test, and the package.json scripts in one command.',
+      'Adds Vitest, Jest or Cypress, whichever your framework supports, following its official testing guide: the config, an example test and the package.json scripts. Angular projects move from Karma to Vitest through ng test.',
     command: 'test',
+  },
+  {
+    id: 'doctor',
+    title: 'Project Health Check',
+    description:
+      'doctor reports what is configured, missing or inconsistent: lockfiles, TypeScript, ESLint, Prettier, Tailwind, tests, Husky hooks that call missing scripts, filename violations and unused assets. Read-only, with a fix for each finding.',
+    command: 'doctor',
+  },
+  {
+    id: 'scan-assets',
+    title: 'Unused Asset Cleanup',
+    description:
+      'Finds images and fonts in public/, static/ or assets/ that nothing references, and deletes them on request. Every file is checked again right before deletion, and favicons are always kept.',
+    command: 'scan-assets',
+  },
+  {
+    id: 'ci',
+    title: 'Built for CI',
+    description:
+      'Every command runs unattended with --yes, validates in read-only mode with --check, and prints a stable JSON report with --json. Exit codes tell your pipeline exactly what happened: 0 clean, 1 issues found, 2 usage error.',
+    command: 'doctor --json',
   },
 ];
 
-export default function FeaturesPage() {
+export default async function FeaturesPage() {
+  const { pkg } = await getV2Release();
   return (
     <div className="flex w-full flex-col items-start gap-[96px]">
       <ScrollReveal>
@@ -95,9 +115,16 @@ export default function FeaturesPage() {
           </h1>
 
           <p className="max-w-[672px] text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px]">
-            Everything Voltfast configures automatically — so your project is
-            production-ready from the first command.
+            Everything Voltfast configures and checks for you, adapted to the
+            framework you use.
           </p>
+
+          <BetaNotice>
+            Framework support beyond Next.js and Vite, doctor, scan-assets and
+            CI mode are in the v2 beta, so the commands below use{' '}
+            <code className="font-mono text-white">@beta</code>. Without it, npx
+            installs the stable v1.
+          </BetaNotice>
 
           <div className="grid w-full grid-cols-1 gap-[24px] md:grid-cols-2">
             {FEATURES.map((feature) => (
@@ -114,15 +141,15 @@ export default function FeaturesPage() {
                 </p>
                 {feature.command && (
                   <div className="mt-[8px] flex items-start justify-between gap-[12px] rounded-[6px] border border-white/5 bg-[#0e0e0e] py-[10px] pr-[10px] pl-[16px]">
-                    <code className="break-all font-mono text-[12px] leading-[18px] text-[#e5e2e1]">
+                    <code className="font-mono text-[12px] leading-[18px] break-all text-[#e5e2e1]">
                       <span className="mr-[8px] text-[#b8f600]">$</span>
-                      npx @frizzyondabeat/volt-fast {feature.command}
+                      npx {pkg} {feature.command}
                     </code>
                     <CopyButton
                       className="shrink-0"
-                      npmCommand={`npx @frizzyondabeat/volt-fast ${feature.command}`}
-                      pnpmCommand={`pnpx @frizzyondabeat/volt-fast ${feature.command}`}
-                      bunCommand={`bunx @frizzyondabeat/volt-fast ${feature.command}`}
+                      npmCommand={`npx ${pkg} ${feature.command}`}
+                      pnpmCommand={`pnpx ${pkg} ${feature.command}`}
+                      bunCommand={`bunx ${pkg} ${feature.command}`}
                     />
                   </div>
                 )}

@@ -1,26 +1,34 @@
 import { TerminalWindowIcon } from '@phosphor-icons/react/dist/ssr';
+import { BetaNotice } from 'components/docs/beta-notice';
 import { ScrollReveal } from 'components/landing/scroll-reveal';
 import { CopyButton } from 'components/ui/copy-button';
+import { FRAMEWORKS } from 'lib/frameworks';
+import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
+import Link from 'next/link';
+
+const DESCRIPTION =
+  'Voltfast CLI docs: set up Tailwind CSS, ESLint, Prettier, git hooks and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.';
 
 export const metadata: Metadata = {
   title: 'Documentation',
-  description:
-    'The ultra-fast CLI engine designed to scaffold, lint, and deploy modern applications.',
+  description: DESCRIPTION,
+  alternates: {
+    canonical: '/docs',
+  },
   openGraph: {
     title: 'Documentation | Voltfast',
-    description:
-      'The ultra-fast CLI engine designed to scaffold, lint, and deploy modern applications.',
+    description: DESCRIPTION,
     url: '/docs',
   },
   twitter: {
     title: 'Documentation | Voltfast',
-    description:
-      'The ultra-fast CLI engine designed to scaffold, lint, and deploy modern applications.',
+    description: DESCRIPTION,
   },
 };
 
-export default function DocsPage() {
+export default async function DocsPage() {
+  const { pkg } = await getV2Release();
   return (
     <div className="flex w-full flex-col items-start gap-[96px]">
       {/* Introduction Section */}
@@ -46,9 +54,11 @@ export default function DocsPage() {
 
           <div className="flex w-full max-w-[672px] flex-col items-start pt-[8px] pb-[24px]">
             <p className="text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px] md:leading-[32.5px]">
-              The ultra-fast CLI engine designed to scaffold, lint, and deploy
-              modern applications with zero-config velocity. Built for
-              developers who refuse to wait.
+              One command sets up Tailwind CSS, ESLint, Prettier, git hooks and
+              shadcn/ui in an existing project, and one more adds tests, the way
+              your framework’s own guides do it. Works with Next.js, Vite, React
+              Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart
+              and Solid.
             </p>
           </div>
 
@@ -59,15 +69,21 @@ export default function DocsPage() {
                 $
               </span>
               <code className="mr-4 font-mono text-[16px] leading-[28px] text-[#e5e2e1] md:text-[18px]">
-                npx @frizzyondabeat/volt-fast setup
+                npx {pkg} setup
               </code>
               <CopyButton
-                npmCommand="npx @frizzyondabeat/volt-fast setup"
-                pnpmCommand="pnpx @frizzyondabeat/volt-fast setup"
-                bunCommand="bunx @frizzyondabeat/volt-fast setup"
+                npmCommand={`npx ${pkg} setup`}
+                pnpmCommand={`pnpx ${pkg} setup`}
+                bunCommand={`bunx ${pkg} setup`}
               />
             </div>
           </div>
+          <BetaNotice>
+            Frameworks beyond Next.js and Vite, doctor and CI mode are in the v2
+            beta, so commands on these pages use{' '}
+            <code className="font-mono text-white">@beta</code>. Without it, npx
+            installs the stable v1, which only knows Next.js and Vite.
+          </BetaNotice>
         </section>
       </ScrollReveal>
 
@@ -102,7 +118,8 @@ export default function DocsPage() {
                   Create a New Project
                 </h3>
                 <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                  Start by generating a new Next.js or Vite React application.
+                  Start from your framework’s official starter, or skip this
+                  step and use an existing project.
                 </p>
 
                 <div className="mt-4 w-full overflow-hidden rounded-[8px] border border-white/5 bg-[#0e0e0e]">
@@ -118,12 +135,13 @@ export default function DocsPage() {
                         npx create-next-app@latest my-fast-app
                       </span>
                     </div>
-                    <div className="mt-2 text-[#9ca3af]"># Or using Vite</div>
+                    <div className="mt-2 text-[#9ca3af]">
+                      # Or Astro, SvelteKit, Angular, ...
+                    </div>
                     <div className="flex items-center gap-[8px]">
                       <span className="text-[#b8f600]">❯</span>
                       <span className="text-[#e5e2e1]">
-                        npm create vite@latest my-fast-app -- --template
-                        react-ts
+                        npm create astro@latest my-fast-app
                       </span>
                     </div>
                   </div>
@@ -148,8 +166,9 @@ export default function DocsPage() {
                   Initialize Voltfast
                 </h3>
                 <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                  Navigate into your project and run the Voltfast setup command
-                  to configure Tailwind, animations, and essential utilities.
+                  Run setup inside your project. Voltfast detects the framework
+                  and configures Tailwind, linting, formatting and git hooks for
+                  it.
                 </p>
 
                 <div className="mt-4 w-full overflow-hidden rounded-[8px] border border-white/5 bg-[#0e0e0e]">
@@ -165,22 +184,14 @@ export default function DocsPage() {
                     </div>
                     <div className="mt-2 flex items-center gap-[8px]">
                       <span className="text-[#b8f600]">❯</span>
-                      <span className="text-[#e5e2e1]">
-                        pnpx @frizzyondabeat/volt-fast setup
-                      </span>
+                      <span className="text-[#e5e2e1]">pnpx {pkg} setup</span>
                     </div>
                     <div className="mt-4 text-[#9cf0ff]">
-                      ✔ Detected framework: nextjs
+                      ✔ Installed dependencies successfully
                     </div>
-                    <div className="text-[#9cf0ff]">
-                      ✔ Installing dependencies...
-                    </div>
-                    <div className="text-[#9cf0ff]">
-                      ✔ Configuring Tailwind CSS...
-                    </div>
-                    <div className="text-[#9cf0ff]">
-                      ✔ Adding utility functions...
-                    </div>
+                    <div className="text-[#9cf0ff]">✔ Added Tailwind CSS</div>
+                    <div className="text-[#9cf0ff]">✔ Added Prettier</div>
+                    <div className="text-[#9cf0ff]">✔ Added ESLint</div>
                     <div className="mt-2 text-[#b8f600]">
                       ✨ Setup complete!
                     </div>
@@ -206,8 +217,8 @@ export default function DocsPage() {
                   Start Development Server
                 </h3>
                 <p className="max-w-[600px] text-[16px] leading-[24px] text-[#c3caac]">
-                  Fire up the kinetic engine. Our Turbopack-powered dev server
-                  boots in milliseconds.
+                  Start your dev server as usual. Everything is configured and
+                  ready to ship features.
                 </p>
 
                 <div className="mt-4 w-full overflow-hidden rounded-[8px] border border-white/5 bg-[#0e0e0e]">
@@ -222,7 +233,7 @@ export default function DocsPage() {
                       <span className="text-[#e5e2e1]">npm run dev</span>
                     </div>
                     <div className="mt-2 text-[#9cf0ff]">
-                      ▲ Next.js 14.2.0 (Turbopack)
+                      ▲ Next.js 16 (Turbopack)
                     </div>
                     <div className="text-[#9ca3af]">
                       - Local: http://localhost:3000
@@ -433,11 +444,11 @@ export default function DocsPage() {
               </div>
               <div className="flex flex-col gap-[8px]">
                 <h4 className="text-[18px] leading-[28px] font-bold text-[#e5e2e1]">
-                  Project Scaffolding
+                  Health Checks &amp; CI
                 </h4>
                 <p className="text-[14px] leading-[22.75px] text-[#c3caac]">
-                  Generate components, services, and routes with a single
-                  kinetic command.
+                  doctor reports what is missing or inconsistent, and every
+                  command runs unattended in CI with --check and --json.
                 </p>
               </div>
             </div>
@@ -477,8 +488,8 @@ export default function DocsPage() {
                 </h4>
                 <p className="text-[14px] leading-[22.75px] text-[#c3caac]">
                   Renames every file to kebab-case, camelCase, PascalCase, or
-                  snake_case in one command, rewriting every import that
-                  pointed at the old name.
+                  snake_case in one command, rewriting every import that pointed
+                  at the old name.
                 </p>
               </div>
             </div>
@@ -500,77 +511,55 @@ export default function DocsPage() {
             <div className="h-px w-[96px] bg-[#b8f600]" />
           </div>
 
-          <div className="w-full overflow-hidden rounded-[8px] border border-white/5">
-            <table className="w-full text-left">
+          <div className="w-full overflow-x-auto rounded-[8px] border border-white/5">
+            <table className="w-full min-w-[560px] text-left">
               <thead className="border-b border-white/5 bg-[#2a2a2a]">
                 <tr>
-                  <th className="w-[33%] px-[24px] py-[16px] text-[12px] font-bold tracking-[1.2px] text-[#6b7280] uppercase">
-                    Framework
-                  </th>
-                  <th className="w-[40%] px-[24px] py-[16px] text-[12px] font-bold tracking-[1.2px] text-[#6b7280] uppercase">
-                    Support
-                  </th>
-                  <th className="w-[27%] px-[24px] py-[16px] text-[12px] font-bold tracking-[1.2px] text-[#6b7280] uppercase">
-                    Status
-                  </th>
+                  {['Framework', 'Test runners', 'shadcn/ui'].map((heading) => (
+                    <th
+                      key={heading}
+                      scope="col"
+                      className="px-[24px] py-[16px] text-[12px] font-bold tracking-[1.2px] text-[#9ca3af] uppercase"
+                    >
+                      {heading}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5 bg-[rgba(28,27,27,0.3)]">
-                <tr>
-                  <td className="px-[24px] py-[16px] text-[16px] font-bold text-[#e5e2e1]">
-                    Next.js 14+
-                  </td>
-                  <td className="px-[24px] py-[16px] text-[14px] text-[#9ca3af]">
-                    Full Scaffolding
-                  </td>
-                  <td className="px-[24px] py-[16px]">
-                    <span className="rounded-[2px] bg-[rgba(184,246,0,0.1)] px-[8px] py-[4px] font-mono text-[10px] text-[#b8f600] uppercase">
-                      STABLE
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="px-[24px] py-[16px] text-[16px] font-bold text-[#e5e2e1]">
-                    React (Vite)
-                  </td>
-                  <td className="px-[24px] py-[16px] text-[14px] text-[#9ca3af]">
-                    Core Engine
-                  </td>
-                  <td className="px-[24px] py-[16px]">
-                    <span className="rounded-[2px] bg-[rgba(184,246,0,0.1)] px-[8px] py-[4px] font-mono text-[10px] text-[#b8f600] uppercase">
-                      STABLE
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="px-[24px] py-[16px] text-[16px] font-bold text-[#e5e2e1]">
-                    Astro
-                  </td>
-                  <td className="px-[24px] py-[16px] text-[14px] text-[#9ca3af]">
-                    Basic Tooling
-                  </td>
-                  <td className="px-[24px] py-[16px]">
-                    <span className="rounded-[2px] bg-white/5 px-[8px] py-[4px] font-mono text-[10px] text-[#6b7280] uppercase">
-                      Planned
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="px-[24px] py-[16px] text-[16px] font-bold text-[#e5e2e1]">
-                    SvelteKit
-                  </td>
-                  <td className="px-[24px] py-[16px] text-[14px] text-[#9ca3af]">
-                    Project Scaffolding
-                  </td>
-                  <td className="px-[24px] py-[16px]">
-                    <span className="rounded-[2px] bg-white/5 px-[8px] py-[4px] font-mono text-[10px] text-[#6b7280] uppercase">
-                      Planned
-                    </span>
-                  </td>
-                </tr>
+                {FRAMEWORKS.map((fw) => (
+                  <tr key={fw.slug}>
+                    <th
+                      scope="row"
+                      className="px-[24px] py-[14px] text-[15px] font-bold whitespace-nowrap text-[#e5e2e1]"
+                    >
+                      {fw.name}
+                    </th>
+                    <td className="px-[24px] py-[14px] text-[13px] text-[#9ca3af]">
+                      {fw.tests}
+                    </td>
+                    <td className="px-[24px] py-[14px]">
+                      <span
+                        className={`rounded-[2px] px-[8px] py-[4px] font-mono text-[10px] uppercase ${
+                          fw.shadcn.supported
+                            ? 'bg-[rgba(184,246,0,0.1)] text-[#b8f600]'
+                            : 'bg-white/5 text-[#9ca3af]'
+                        }`}
+                      >
+                        {fw.shadcn.supported ? 'Yes' : 'No'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
+          <Link
+            href="/docs/supported-stacks"
+            className="text-[14px] font-medium text-[#b8f600] hover:underline"
+          >
+            What Voltfast sets up for each framework →
+          </Link>
         </section>
       </ScrollReveal>
 
@@ -609,14 +598,14 @@ export default function DocsPage() {
                 <li className="pl-[8px] leading-[20px]">
                   Run{' '}
                   <code className="mx-[4px] rounded-[2px] bg-white/5 px-[4px] py-[1px] font-mono text-[14px] text-white">
-                    npm run build
+                    pnpm build
                   </code>{' '}
                   to check for type errors.
                 </li>
                 <li className="pl-[8px] leading-[20px]">
                   Ensure all tests pass using{' '}
                   <code className="mx-[4px] rounded-[2px] bg-white/5 px-[4px] py-[1px] font-mono text-[14px] text-white">
-                    npm test
+                    pnpm test
                   </code>
                   .
                 </li>
