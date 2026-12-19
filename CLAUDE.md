@@ -1,10 +1,10 @@
 @AGENTS.md
 
-# Voltfast — Project Guide for AI Agents
+# VoltFast — Project Guide for AI Agents
 
 ## What This Project Is
 
-This is the **marketing and documentation website** for **Voltfast CLI** (`@frizzyondabeat/volt-fast`), a zero-config CLI that sets up Tailwind CSS, ESLint, Prettier, Husky, shadcn/ui and tests in existing projects. It supports Next.js, Vite, React Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid (v2, currently on the npm `beta` tag; `latest` is v1, Next.js and Vite only).
+This is the **marketing and documentation website** for **VoltFast CLI** (`@frizzyondabeat/volt-fast`), a zero-config CLI that sets up Tailwind CSS, ESLint, Prettier, Husky, shadcn/ui and tests in existing projects. It supports Next.js, Vite, React Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid (v2, currently on the npm `beta` tag; `latest` is v1, Next.js and Vite only).
 
 - **Live site**: `https://voltfast.vercel.app` (set via `NEXT_PUBLIC_APP_URL` in Vercel)
 - **npm package**: `https://www.npmjs.com/package/@frizzyondabeat/volt-fast`
@@ -50,7 +50,7 @@ app/
 
 components/
   landing/
-    hero.tsx              ← h1 MUST contain sr-only "Voltfast CLI" keyword span
+    hero.tsx              ← h1 MUST contain sr-only "VoltFast CLI" keyword span
     features.tsx
     cta.tsx
     terminal-demo.tsx     ← No console.log (already removed)
@@ -85,8 +85,8 @@ hooks/
 - **Never** include `process.env.VERCEL_URL` in the fallback chain — it resolves to unstable preview hostnames that get indexed
 
 ### Titles & Descriptions
-- Root default title: `'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More'` (≤60 chars)
-- Template: `'%s | Voltfast'`
+- Root default title: `'VoltFast CLI — Zero-Config Setup for Next.js, Vite & More'` (≤60 chars)
+- Template: `'%s | VoltFast'`
 - Every page exports its own `metadata` with `title` and `description`
 - Descriptions must be ≤155 chars and contain target keywords (not marketing taglines)
 

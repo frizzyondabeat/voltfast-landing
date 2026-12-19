@@ -1,5 +1,5 @@
 /**
- * The frameworks Voltfast CLI supports, and what it sets up for each.
+ * The frameworks VoltFast CLI supports, and what it sets up for each.
  * Mirrors docs/frameworks.md in the CLI repo
  * (https://github.com/frizzyondabeat/volt-fast/blob/main/docs/frameworks.md):
  * update both together. Used by the Supported Stacks page, the docs
@@ -10,7 +10,7 @@ export type Framework = {
   /** Anchor id on /docs/supported-stacks. */
   slug: string;
   name: string;
-  /** How Voltfast recognizes the project. */
+  /** How VoltFast recognizes the project. */
   detectedBy: string;
   tailwind: string;
   eslint: string;
@@ -141,7 +141,7 @@ export const FRAMEWORKS: Framework[] = [
   },
 ];
 
-/** What happens on a framework Voltfast does not recognize. */
+/** What happens on a framework VoltFast does not recognize. */
 export const UNKNOWN_FRAMEWORKS = [
   {
     slug: 'vite-other',

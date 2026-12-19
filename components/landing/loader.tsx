@@ -125,8 +125,10 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
         <div className="relative flex shrink-0 flex-col content-stretch items-center pb-[40px] md:pb-[64px]">
           <div className="relative flex shrink-0 flex-col content-stretch items-center">
             <div className="relative flex shrink-0 flex-col content-stretch items-center">
-              <div className="relative flex h-[64px] shrink-0 flex-col justify-center font-sans text-[48px] leading-[0] font-bold tracking-[-4.8px] text-white uppercase drop-shadow-[0px_0px_12px_rgba(184,246,0,0.6)] md:h-[96px] md:text-[96px]">
-                <p className="leading-[96px]">Voltfast</p>
+              <div className="relative flex h-[64px] shrink-0 flex-col justify-center font-sans text-[48px] leading-[0] font-bold tracking-[-4.8px] text-white drop-shadow-[0px_0px_12px_rgba(184,246,0,0.6)] md:h-[96px] md:text-[96px]">
+                <p className="leading-[96px]">
+                  Volt<span className="text-[#b8f600]">Fast</span>
+                </p>
               </div>
             </div>
             <div className="relative flex shrink-0 flex-col content-stretch items-center pt-[8px] md:pt-[16px]">

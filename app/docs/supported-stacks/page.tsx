@@ -4,7 +4,7 @@ import { FRAMEWORKS, UNKNOWN_FRAMEWORKS } from 'lib/frameworks';
 import { Metadata } from 'next';
 
 const DESCRIPTION =
-  'Voltfast CLI sets up Next.js, Vite, React Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid, each the way its official guide does.';
+  'VoltFast CLI sets up Next.js, Vite, React Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart and Solid, each the way its official guide does.';
 
 export const metadata: Metadata = {
   title: 'Supported Frameworks — Next.js, Astro, Vue & more',
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     canonical: '/docs/supported-stacks',
   },
   openGraph: {
-    title: 'Supported Frameworks | Voltfast',
+    title: 'Supported Frameworks | VoltFast',
     description: DESCRIPTION,
     url: '/docs/supported-stacks',
   },
   twitter: {
-    title: 'Supported Frameworks | Voltfast',
+    title: 'Supported Frameworks | VoltFast',
     description: DESCRIPTION,
   },
 };
@@ -93,7 +93,7 @@ export default function SupportedStacksPage() {
           </h1>
 
           <p className="max-w-[672px] text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px]">
-            Voltfast detects your framework and adapts every command to it: the
+            VoltFast detects your framework and adapts every command to it: the
             packages it installs, how Tailwind CSS is wired in, the lint rules,
             the test setup, and the files it must never rename.
           </p>
@@ -199,7 +199,7 @@ export default function SupportedStacksPage() {
         aria-labelledby="unknown-frameworks"
       >
         <SectionHeading id="unknown-frameworks">
-          Frameworks Voltfast does not know
+          Frameworks VoltFast does not know
         </SectionHeading>
         <p className="max-w-[672px] text-[16px] leading-[26px] text-[#c3caac]">
           A project on another framework gets the setup that is true of every
@@ -252,7 +252,7 @@ export default function SupportedStacksPage() {
           </li>
           <li>
             <strong className="text-[#e5e2e1]">Existing ESLint configs</strong>{' '}
-            in a shape Voltfast cannot edit safely are kept; setup prints the
+            in a shape VoltFast cannot edit safely are kept; setup prints the
             filename rule to add by hand.
           </li>
         </ul>

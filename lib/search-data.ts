@@ -37,7 +37,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     id: 'qs-init',
     page: 'Quick Start',
-    section: 'Initialize Voltfast',
+    section: 'Initialize VoltFast',
     keywords:
       'initialize voltfast setup run tailwind eslint prettier typescript configure detect framework',
     href: '/docs/quick-start#initialize',

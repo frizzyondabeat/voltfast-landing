@@ -96,7 +96,7 @@ export function MobileMenu({ version }: { version: string }) {
               >
                 <Image
                   src="/logo.svg"
-                  alt="Volt Fast Logo"
+                  alt="VoltFast logo"
                   width={32}
                   height={32}
                   priority={true}

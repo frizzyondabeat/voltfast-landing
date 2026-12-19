@@ -110,7 +110,7 @@ const TEXT_STEPS = [
   {
     title: 'Instant Setup',
     description:
-      'Initialize your project with a single command. Voltfast handles the boilerplate so you don’t have to.',
+      'Initialize your project with a single command. VoltFast handles the boilerplate so you don’t have to.',
   },
   {
     title: 'Modern Tooling',

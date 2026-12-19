@@ -4,12 +4,12 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Supported Stacks (v1)',
   description:
-    'Frameworks and tools supported by Voltfast v1.3: Next.js and Vite with React.',
+    'Frameworks and tools supported by VoltFast v1.3: Next.js and Vite with React.',
   alternates: { canonical: '/docs/v1/supported-stacks' },
   openGraph: {
-    title: 'Supported Stacks (v1) | Voltfast',
+    title: 'Supported Stacks (v1) | VoltFast',
     description:
-      'Frameworks and tools supported by Voltfast v1.3: Next.js and Vite with React.',
+      'Frameworks and tools supported by VoltFast v1.3: Next.js and Vite with React.',
     url: '/docs/v1/supported-stacks',
   },
 };
@@ -62,7 +62,7 @@ export default function SupportedStacksPage() {
           </h1>
 
           <p className="max-w-[672px] text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px]">
-            Voltfast currently supports Next.js and React with Vite. Additional
+            VoltFast currently supports Next.js and React with Vite. Additional
             framework support is on the roadmap.
           </p>
 
