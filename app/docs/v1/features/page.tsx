@@ -109,13 +109,13 @@ export default function FeaturesPage() {
                   <div className="mt-[8px] flex items-start justify-between gap-[12px] rounded-[6px] border border-white/5 bg-[#0e0e0e] py-[10px] pr-[10px] pl-[16px]">
                     <code className="font-mono text-[12px] leading-[18px] break-all text-[#e5e2e1]">
                       <span className="mr-[8px] text-[#b8f600]">$</span>
-                      npx @frizzyondabeat/volt-fast {feature.command}
+                      npx @frizzyondabeat/volt-fast@1 {feature.command}
                     </code>
                     <CopyButton
                       className="shrink-0"
-                      npmCommand={`npx @frizzyondabeat/volt-fast ${feature.command}`}
-                      pnpmCommand={`pnpx @frizzyondabeat/volt-fast ${feature.command}`}
-                      bunCommand={`bunx @frizzyondabeat/volt-fast ${feature.command}`}
+                      npmCommand={`npx @frizzyondabeat/volt-fast@1 ${feature.command}`}
+                      pnpmCommand={`pnpx @frizzyondabeat/volt-fast@1 ${feature.command}`}
+                      bunCommand={`bunx @frizzyondabeat/volt-fast@1 ${feature.command}`}
                     />
                   </div>
                 )}

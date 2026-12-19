@@ -284,7 +284,7 @@ export default function McpPage() {
                       claude mcp add --scope user volt-fast npx{' '}
                     </span>
                     <span className="font-mono text-[13px] text-[#c3caac]">
-                      -- -y --package=@frizzyondabeat/volt-fast volt-fast-mcp
+                      -- -y --package=@frizzyondabeat/volt-fast@1 volt-fast-mcp
                     </span>
                   </span>
                 </div>
@@ -330,10 +330,10 @@ export default function McpPage() {
                   <span className="text-[#b8f600]">{'"npx"'}</span>
                   <span className="text-[#6b7280]">{',\n'}</span>
                   <span className="text-[#6b7280]">{'      "args": ['}</span>
-                  <span className="text-[#b8f600]">{'"−y"'}</span>
+                  <span className="text-[#b8f600]">{'"-y"'}</span>
                   <span className="text-[#6b7280]">{', '}</span>
                   <span className="text-[#b8f600]">
-                    {'"--package=@frizzyondabeat/volt-fast"'}
+                    {'"--package=@frizzyondabeat/volt-fast@1"'}
                   </span>
                   <span className="text-[#6b7280]">{', '}</span>
                   <span className="text-[#b8f600]">{'"volt-fast-mcp"'}</span>
@@ -453,10 +453,10 @@ export default function McpPage() {
                   <span className="text-[#b8f600]">{'"npx"'}</span>
                   <span className="text-[#6b7280]">{',\n'}</span>
                   <span className="text-[#6b7280]">{'      "args": ['}</span>
-                  <span className="text-[#b8f600]">{'"−y"'}</span>
+                  <span className="text-[#b8f600]">{'"-y"'}</span>
                   <span className="text-[#6b7280]">{', '}</span>
                   <span className="text-[#b8f600]">
-                    {'"--package=@frizzyondabeat/volt-fast"'}
+                    {'"--package=@frizzyondabeat/volt-fast@1"'}
                   </span>
                   <span className="text-[#6b7280]">{', '}</span>
                   <span className="text-[#b8f600]">{'"volt-fast-mcp"'}</span>

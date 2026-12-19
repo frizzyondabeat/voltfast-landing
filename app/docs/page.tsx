@@ -3,11 +3,12 @@ import { BetaNotice } from 'components/docs/beta-notice';
 import { ScrollReveal } from 'components/landing/scroll-reveal';
 import { CopyButton } from 'components/ui/copy-button';
 import { FRAMEWORKS } from 'lib/frameworks';
+import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
 const DESCRIPTION =
-  'Voltfast CLI docs: set up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more in one command.';
+  'Voltfast CLI docs: set up Tailwind CSS, ESLint, Prettier, git hooks and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.';
 
 export const metadata: Metadata = {
   title: 'Documentation',
@@ -26,7 +27,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DocsPage() {
+export default async function DocsPage() {
+  const { pkg } = await getV2Release();
   return (
     <div className="flex w-full flex-col items-start gap-[96px]">
       {/* Introduction Section */}
@@ -52,9 +54,9 @@ export default function DocsPage() {
 
           <div className="flex w-full max-w-[672px] flex-col items-start pt-[8px] pb-[24px]">
             <p className="text-[18px] leading-[1.6] text-[#c3caac] md:text-[20px] md:leading-[32.5px]">
-              One command sets up Tailwind CSS, ESLint, Prettier, git hooks,
-              shadcn/ui and tests in an existing project, the way your
-              framework’s own guides do it. Works with Next.js, Vite, React
+              One command sets up Tailwind CSS, ESLint, Prettier, git hooks and
+              shadcn/ui in an existing project, and one more adds tests, the way
+              your framework’s own guides do it. Works with Next.js, Vite, React
               Router, Astro, Nuxt, Vue, SvelteKit, Svelte, Angular, SolidStart
               and Solid.
             </p>
@@ -67,19 +69,20 @@ export default function DocsPage() {
                 $
               </span>
               <code className="mr-4 font-mono text-[16px] leading-[28px] text-[#e5e2e1] md:text-[18px]">
-                npx @frizzyondabeat/volt-fast setup
+                npx {pkg} setup
               </code>
               <CopyButton
-                npmCommand="npx @frizzyondabeat/volt-fast setup"
-                pnpmCommand="pnpx @frizzyondabeat/volt-fast setup"
-                bunCommand="bunx @frizzyondabeat/volt-fast setup"
+                npmCommand={`npx ${pkg} setup`}
+                pnpmCommand={`pnpx ${pkg} setup`}
+                bunCommand={`bunx ${pkg} setup`}
               />
             </div>
           </div>
           <BetaNotice>
             Frameworks beyond Next.js and Vite, doctor and CI mode are in the v2
-            beta. The plain command installs the stable v1 until v2 ships, so
-            add <code className="font-mono text-white">@beta</code> to use them:
+            beta, so commands on these pages use{' '}
+            <code className="font-mono text-white">@beta</code>. Without it, npx
+            installs the stable v1, which only knows Next.js and Vite.
           </BetaNotice>
         </section>
       </ScrollReveal>
@@ -181,9 +184,7 @@ export default function DocsPage() {
                     </div>
                     <div className="mt-2 flex items-center gap-[8px]">
                       <span className="text-[#b8f600]">❯</span>
-                      <span className="text-[#e5e2e1]">
-                        pnpx @frizzyondabeat/volt-fast setup
-                      </span>
+                      <span className="text-[#e5e2e1]">pnpx {pkg} setup</span>
                     </div>
                     <div className="mt-4 text-[#9cf0ff]">
                       ✔ Installed dependencies successfully

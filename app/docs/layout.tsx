@@ -4,7 +4,7 @@ import { DocsSidebar } from 'components/docs/scroll-spy';
 import { SearchModal } from 'components/docs/search-modal';
 import { MainLayout } from 'components/layout/main-layout';
 import { versionLabels } from 'lib/docs-versions';
-import { getBetaVersion, getLatestVersion } from 'lib/utils';
+import { getV2Release } from 'lib/utils';
 import { ReactNode } from 'react';
 
 export default async function DocsLayout({
@@ -12,11 +12,9 @@ export default async function DocsLayout({
 }: {
   children: ReactNode;
 }) {
-  const [version, beta] = await Promise.all([
-    getLatestVersion(),
-    getBetaVersion(),
-  ]);
-  const labels = versionLabels(version, beta);
+  const release = await getV2Release();
+  const version = release.latest;
+  const labels = versionLabels(release);
 
   return (
     <MainLayout stickyNav>

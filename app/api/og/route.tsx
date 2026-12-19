@@ -93,8 +93,8 @@ export async function GET() {
               maxWidth: '680px',
             }}
           >
-            Tailwind, ESLint, Prettier and tests, wired up for Next.js, Vite,
-            Astro, SvelteKit, Angular and more in one command.
+            Tailwind, ESLint, Prettier and git hooks, wired up for Next.js,
+            Vite, Astro, SvelteKit, Angular and more in one command.
           </span>
         </div>
 

@@ -1,11 +1,18 @@
 import { CommandBox } from 'components/docs/command-box';
-import { getBetaVersion } from 'lib/utils';
+import { getV2Release } from 'lib/utils';
 
-/** Shown while a beta newer than the stable release is on npm: the plain
- * `npx` command still installs the stable version, which lacks what the
- * beta adds. Renders nothing once the stable release catches up. */
-export async function BetaNotice({ children }: { children: React.ReactNode }) {
-  const beta = await getBetaVersion();
+/** Shown only during the v2 beta, while the plain `npx` command still
+ * installs v1. Renders nothing once 2.x is latest, even if a later beta
+ * (2.1, 3.0) is published. */
+export async function BetaNotice({
+  children,
+  withCommand = false,
+}: {
+  children: React.ReactNode;
+  /** Show the beta setup command, for pages that have no command of their own. */
+  withCommand?: boolean;
+}) {
+  const { beta } = await getV2Release();
   if (!beta) return null;
   return (
     <aside
@@ -18,7 +25,7 @@ export async function BetaNotice({ children }: { children: React.ReactNode }) {
         </span>
       </div>
       <p className="text-[14px] leading-[22px] text-[#c3caac]">{children}</p>
-      <CommandBox args="setup" tag="beta" />
+      {withCommand && <CommandBox args="setup" />}
     </aside>
   );
 }

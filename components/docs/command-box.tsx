@@ -1,18 +1,18 @@
 import { CopyButton } from 'components/ui/copy-button';
-import { cn } from 'lib/utils';
+import { cn, getV2Release } from 'lib/utils';
 
-/** A copyable `npx @frizzyondabeat/volt-fast …` command. `args` is what
- * follows the package name, including an `@beta` tag when given. */
-export function CommandBox({
+/** A copyable `npx <package> …` command. The package defaults to the spec
+ * that installs v2 (`…@beta` during the beta); pass `pkg` to override. */
+export async function CommandBox({
   args,
-  tag,
+  pkg: pkgOverride,
   className,
 }: {
   args: string;
-  tag?: string;
+  pkg?: string;
   className?: string;
 }) {
-  const pkg = `@frizzyondabeat/volt-fast${tag ? `@${tag}` : ''}`;
+  const pkg = pkgOverride ?? (await getV2Release()).pkg;
   return (
     <div
       className={cn(

@@ -43,6 +43,34 @@ export async function getBetaVersion(): Promise<string | null> {
   }
 }
 
+export const PACKAGE = '@frizzyondabeat/volt-fast';
+
+export interface V2Release {
+  latest: string;
+  /** The 2.x prerelease on npm's beta tag, while 1.x is still latest. */
+  beta: string | null;
+  /** True until 2.x becomes latest. A later beta (2.1, 3.0) never flips it back. */
+  inBeta: boolean;
+  /** Package spec that installs v2: `PACKAGE@beta` during the beta, else `PACKAGE`. */
+  pkg: string;
+}
+
+/** Where the v2 rollout stands, so v2 docs show commands that install v2. */
+export async function getV2Release(): Promise<V2Release> {
+  const [latest, newerBeta] = await Promise.all([
+    getLatestVersion(),
+    getBetaVersion(),
+  ]);
+  const beta =
+    latest.startsWith('1.') && newerBeta?.startsWith('2.') ? newerBeta : null;
+  return {
+    latest,
+    beta,
+    inBeta: beta !== null,
+    pkg: beta ? `${PACKAGE}@beta` : PACKAGE,
+  };
+}
+
 /** Compares the MAJOR.MINOR.PATCH part of two versions. */
 function compareCore(a: string, b: string): number {
   const parse = (v: string) => v.split('-')[0].split('.').map(Number);

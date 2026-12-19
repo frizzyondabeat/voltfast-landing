@@ -1,4 +1,5 @@
 import type { NavItem } from 'components/docs/scroll-spy';
+import type { V2Release } from 'lib/utils';
 
 /**
  * Docs versions. v2 lives at /docs; v1 is a frozen copy of the v1.3 docs at
@@ -53,15 +54,16 @@ export function pathInVersion(pathname: string, target: DocsVersionId): string {
 }
 
 /**
- * Labels for the switcher. v2 is "beta" while npm's beta tag is ahead of
- * latest; once 2.x is latest it becomes the "latest" version.
+ * Labels for the switcher. v2 is "beta" until 2.x is latest on npm; after that
+ * it is "latest" and v1 is "legacy". Later betas (2.1, 3.0) change nothing.
  */
-export function versionLabels(latest: string, beta: string | null) {
+export function versionLabels(release: V2Release) {
+  const { latest, beta } = release;
   const v1IsLatest = latest.startsWith('1.');
   return {
     // The tag already says beta, so drop the -beta.N suffix to fit.
     v2: beta ? `v${beta.split('-')[0]}` : v1IsLatest ? 'v2' : `v${latest}`,
-    v2Tag: beta || v1IsLatest ? 'beta' : 'latest',
+    v2Tag: v1IsLatest ? 'beta' : 'latest',
     v1: v1IsLatest ? `v${latest}` : 'v1.3',
     v1Tag: v1IsLatest ? 'stable' : 'legacy',
   };

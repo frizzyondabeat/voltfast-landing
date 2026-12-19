@@ -98,11 +98,10 @@ export default function SupportedStacksPage() {
             the test setup, and the files it must never rename.
           </p>
 
-          <BetaNotice>
+          <BetaNotice withCommand>
             Support for frameworks beyond Next.js and Vite is in the v2 beta.
-            The plain command still installs the stable v1, which only knows
-            Next.js and Vite, so add{' '}
-            <code className="font-mono text-white">@beta</code> to try it:
+            Without <code className="font-mono text-white">@beta</code>, npx
+            installs the stable v1, which only knows Next.js and Vite:
           </BetaNotice>
 
           <div className="w-full overflow-x-auto rounded-[8px] border border-white/5">

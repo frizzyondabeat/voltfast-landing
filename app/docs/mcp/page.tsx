@@ -1,4 +1,5 @@
 import { ScrollReveal } from 'components/landing/scroll-reveal';
+import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -204,7 +205,8 @@ function TerminalLine({ line }: { line: (typeof STEPS)[0]['lines'][0] }) {
   );
 }
 
-export default function McpPage() {
+export default async function McpPage() {
+  const { pkg } = await getV2Release();
   return (
     <div className="flex w-full flex-col items-start gap-[48px] md:gap-[96px]">
       {/* ── Overview ───────────────────────────────────────────── */}
@@ -313,7 +315,7 @@ export default function McpPage() {
                       claude mcp add --scope user volt-fast npx{' '}
                     </span>
                     <span className="font-mono text-[13px] text-[#c3caac]">
-                      -- -y --package=@frizzyondabeat/volt-fast volt-fast-mcp
+                      -- -y --package={pkg} volt-fast-mcp
                     </span>
                   </span>
                 </div>
@@ -359,11 +361,9 @@ export default function McpPage() {
                   <span className="text-[#b8f600]">{'"npx"'}</span>
                   <span className="text-[#6b7280]">{',\n'}</span>
                   <span className="text-[#6b7280]">{'      "args": ['}</span>
-                  <span className="text-[#b8f600]">{'"−y"'}</span>
+                  <span className="text-[#b8f600]">{'"-y"'}</span>
                   <span className="text-[#6b7280]">{', '}</span>
-                  <span className="text-[#b8f600]">
-                    {'"--package=@frizzyondabeat/volt-fast"'}
-                  </span>
+                  <span className="text-[#b8f600]">{`"--package=${pkg}"`}</span>
                   <span className="text-[#6b7280]">{', '}</span>
                   <span className="text-[#b8f600]">{'"volt-fast-mcp"'}</span>
                   <span className="text-[#6b7280]">{']\n'}</span>
@@ -482,11 +482,9 @@ export default function McpPage() {
                   <span className="text-[#b8f600]">{'"npx"'}</span>
                   <span className="text-[#6b7280]">{',\n'}</span>
                   <span className="text-[#6b7280]">{'      "args": ['}</span>
-                  <span className="text-[#b8f600]">{'"−y"'}</span>
+                  <span className="text-[#b8f600]">{'"-y"'}</span>
                   <span className="text-[#6b7280]">{', '}</span>
-                  <span className="text-[#b8f600]">
-                    {'"--package=@frizzyondabeat/volt-fast"'}
-                  </span>
+                  <span className="text-[#b8f600]">{`"--package=${pkg}"`}</span>
                   <span className="text-[#6b7280]">{', '}</span>
                   <span className="text-[#b8f600]">{'"volt-fast-mcp"'}</span>
                   <span className="text-[#6b7280]">{']\n'}</span>

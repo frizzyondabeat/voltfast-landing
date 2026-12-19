@@ -1,6 +1,7 @@
 import { BetaNotice } from 'components/docs/beta-notice';
 import { ScrollReveal } from 'components/landing/scroll-reveal';
 import { CopyButton } from 'components/ui/copy-button';
+import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
 
 const DESCRIPTION =
@@ -100,7 +101,8 @@ const FEATURES: Feature[] = [
   },
 ];
 
-export default function FeaturesPage() {
+export default async function FeaturesPage() {
+  const { pkg } = await getV2Release();
   return (
     <div className="flex w-full flex-col items-start gap-[96px]">
       <ScrollReveal>
@@ -119,9 +121,9 @@ export default function FeaturesPage() {
 
           <BetaNotice>
             Framework support beyond Next.js and Vite, doctor, scan-assets and
-            CI mode are in the v2 beta. The plain command installs the stable v1
-            until v2 ships, so add{' '}
-            <code className="font-mono text-white">@beta</code> to use them:
+            CI mode are in the v2 beta, so the commands below use{' '}
+            <code className="font-mono text-white">@beta</code>. Without it, npx
+            installs the stable v1.
           </BetaNotice>
 
           <div className="grid w-full grid-cols-1 gap-[24px] md:grid-cols-2">
@@ -141,13 +143,13 @@ export default function FeaturesPage() {
                   <div className="mt-[8px] flex items-start justify-between gap-[12px] rounded-[6px] border border-white/5 bg-[#0e0e0e] py-[10px] pr-[10px] pl-[16px]">
                     <code className="font-mono text-[12px] leading-[18px] break-all text-[#e5e2e1]">
                       <span className="mr-[8px] text-[#b8f600]">$</span>
-                      npx @frizzyondabeat/volt-fast {feature.command}
+                      npx {pkg} {feature.command}
                     </code>
                     <CopyButton
                       className="shrink-0"
-                      npmCommand={`npx @frizzyondabeat/volt-fast ${feature.command}`}
-                      pnpmCommand={`pnpx @frizzyondabeat/volt-fast ${feature.command}`}
-                      bunCommand={`bunx @frizzyondabeat/volt-fast ${feature.command}`}
+                      npmCommand={`npx ${pkg} ${feature.command}`}
+                      pnpmCommand={`pnpx ${pkg} ${feature.command}`}
+                      bunCommand={`bunx ${pkg} ${feature.command}`}
                     />
                   </div>
                 )}

@@ -2,6 +2,7 @@ import { BetaNotice } from 'components/docs/beta-notice';
 import { CodeBlock } from 'components/docs/code-block';
 import { CommandBox } from 'components/docs/command-box';
 import { ScrollReveal } from 'components/landing/scroll-reveal';
+import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
 
 const DESCRIPTION =
@@ -146,10 +147,10 @@ const EXIT_CODES: [string, string][] = [
   ],
 ];
 
-const CI_EXAMPLE = `# .github/workflows/quality.yml (excerpt)
-- run: npx @frizzyondabeat/volt-fast doctor
-- run: npx @frizzyondabeat/volt-fast fix-filenames --check --convention kebab-case
-- run: npx @frizzyondabeat/volt-fast scan-assets --check`;
+const ciExample = (pkg: string) => `# .github/workflows/quality.yml (excerpt)
+- run: npx ${pkg} doctor
+- run: npx ${pkg} fix-filenames --check --convention kebab-case
+- run: npx ${pkg} scan-assets --check`;
 
 const JSON_EXAMPLE = `{
   "schemaVersion": 1,
@@ -191,7 +192,8 @@ function SectionHeading({
 
 const inlineCode = 'font-mono text-[0.9em] text-white';
 
-export default function CliPage() {
+export default async function CliPage() {
+  const { pkg } = await getV2Release();
   return (
     <div className="flex w-full flex-col items-start gap-[96px]">
       <ScrollReveal>
@@ -210,8 +212,9 @@ export default function CliPage() {
           <BetaNotice>
             <code className={inlineCode}>doctor</code>,{' '}
             <code className={inlineCode}>scan-assets</code>, CI mode and the
-            JSON reports are new in the v2 beta. Add{' '}
-            <code className={inlineCode}>@beta</code> to use them:
+            JSON reports are new in the v2 beta, so the commands below use{' '}
+            <code className={inlineCode}>@beta</code>. Without it, npx installs
+            the stable v1.
           </BetaNotice>
         </section>
       </ScrollReveal>
@@ -271,7 +274,7 @@ export default function CliPage() {
             values fail with exit code 2 and list the valid ones.
           </li>
         </ul>
-        <CodeBlock label="GitHub Actions">{CI_EXAMPLE}</CodeBlock>
+        <CodeBlock label="GitHub Actions">{ciExample(pkg)}</CodeBlock>
       </section>
 
       <section

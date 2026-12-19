@@ -93,8 +93,8 @@ const TOC_BY_PATH: Record<string, TocItem[]> = {
     },
   ],
   '/docs/v1/supported-stacks': [
-    { name: 'Next.js 14+', href: '/docs/supported-stacks#next-js-14-' },
-    { name: 'React (Vite)', href: '/docs/v1/supported-stacks#react--vite-' },
+    { name: 'Next.js 14+', href: '/docs/v1/supported-stacks#next-js-14-' },
+    { name: 'React (Vite)', href: '/docs/v1/supported-stacks#react-vite-' },
     { name: 'Astro', href: '/docs/v1/supported-stacks#astro' },
     { name: 'SvelteKit', href: '/docs/v1/supported-stacks#sveltekit' },
   ],

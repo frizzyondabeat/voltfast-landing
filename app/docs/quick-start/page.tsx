@@ -1,6 +1,7 @@
 import { BetaNotice } from 'components/docs/beta-notice';
 import { ScrollReveal } from 'components/landing/scroll-reveal';
 import { CopyButton } from 'components/ui/copy-button';
+import { getV2Release } from 'lib/utils';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -24,36 +25,38 @@ export const metadata: Metadata = {
   },
 };
 
-const howToJsonLd = {
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://voltfast.dev';
+
+const howToJsonLd = (pkg: string) => ({
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to set up a frontend project with Voltfast CLI',
   description:
-    'Configure Tailwind CSS, ESLint, Prettier, git hooks and tests in a Next.js, Vite, Astro, Nuxt, SvelteKit, Angular or Solid project with Voltfast CLI in three steps.',
+    'Configure Tailwind CSS, ESLint, Prettier and git hooks in a Next.js, Vite, Astro, Nuxt, SvelteKit, Angular or Solid project with Voltfast CLI in three steps, then add tests with one more command.',
   step: [
     {
       '@type': 'HowToStep',
       position: 1,
       name: 'Create a new project',
       text: 'Create a project with your framework’s official starter (create-next-app, create-vite, create-astro, sv create, ng new, ...), or use an existing project.',
-      url: 'https://voltfast.vercel.app/docs/quick-start#create-project',
+      url: `${APP_URL}/docs/quick-start#create-project`,
     },
     {
       '@type': 'HowToStep',
       position: 2,
       name: 'Initialize Voltfast',
-      text: 'Run "npx @frizzyondabeat/volt-fast setup" inside your project. Voltfast detects your framework and configures Tailwind CSS, ESLint, Prettier, Husky and Commitlint the way the framework’s guides do.',
-      url: 'https://voltfast.vercel.app/docs/quick-start#initialize',
+      text: `Run "npx ${pkg} setup" inside your project. Voltfast detects your framework and configures Tailwind CSS, ESLint, Prettier, Husky and Commitlint the way the framework’s guides do.`,
+      url: `${APP_URL}/docs/quick-start#initialize`,
     },
     {
       '@type': 'HowToStep',
       position: 3,
       name: 'Start the development server',
       text: 'Run "npm run dev". Your environment is fully configured and ready to ship features.',
-      url: 'https://voltfast.vercel.app/docs/quick-start#start-server',
+      url: `${APP_URL}/docs/quick-start#start-server`,
     },
   ],
-};
+});
 
 const NEXT_STEPS = [
   {
@@ -76,12 +79,13 @@ const NEXT_STEPS = [
   },
 ];
 
-export default function QuickStartPage() {
+export default async function QuickStartPage() {
+  const { pkg } = await getV2Release();
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd(pkg)) }}
       />
       <div className="flex w-full flex-col items-start gap-[96px]">
         <ScrollReveal>
@@ -95,8 +99,8 @@ export default function QuickStartPage() {
 
             <BetaNotice>
               Using Astro, Vue, Nuxt, Svelte, SvelteKit, Angular, React Router
-              or Solid? Their support is in the v2 beta, so run setup with{' '}
-              <code className="font-mono text-white">@beta</code>:
+              or Solid? Their support is in the v2 beta, so the commands on this
+              page use <code className="font-mono text-white">@beta</code>.
             </BetaNotice>
 
             <div className="flex w-full flex-col items-start gap-[48px]">
@@ -192,9 +196,7 @@ export default function QuickStartPage() {
                       </div>
                       <div className="mt-2 flex items-center gap-[8px]">
                         <span className="text-[#b8f600]">❯</span>
-                        <span className="text-[#e5e2e1]">
-                          pnpx @frizzyondabeat/volt-fast setup
-                        </span>
+                        <span className="text-[#e5e2e1]">pnpx {pkg} setup</span>
                       </div>
                       <div className="mt-4 text-[#9cf0ff]">
                         ✔ Installed dependencies successfully
@@ -215,9 +217,9 @@ export default function QuickStartPage() {
                     </p>
                     <div className="rounded-[6px] bg-[#0e0e0e] px-[16px] py-[8px]">
                       <CopyButton
-                        npmCommand="npx @frizzyondabeat/volt-fast setup"
-                        pnpmCommand="pnpx @frizzyondabeat/volt-fast setup"
-                        bunCommand="bunx @frizzyondabeat/volt-fast setup"
+                        npmCommand={`npx ${pkg} setup`}
+                        pnpmCommand={`pnpx ${pkg} setup`}
+                        bunCommand={`bunx ${pkg} setup`}
                       />
                     </div>
                   </div>

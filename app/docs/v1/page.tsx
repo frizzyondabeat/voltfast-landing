@@ -55,12 +55,12 @@ export default function DocsPage() {
                 $
               </span>
               <code className="mr-4 font-mono text-[16px] leading-[28px] text-[#e5e2e1] md:text-[18px]">
-                npx @frizzyondabeat/volt-fast setup
+                npx @frizzyondabeat/volt-fast@1 setup
               </code>
               <CopyButton
-                npmCommand="npx @frizzyondabeat/volt-fast setup"
-                pnpmCommand="pnpx @frizzyondabeat/volt-fast setup"
-                bunCommand="bunx @frizzyondabeat/volt-fast setup"
+                npmCommand="npx @frizzyondabeat/volt-fast@1 setup"
+                pnpmCommand="pnpx @frizzyondabeat/volt-fast@1 setup"
+                bunCommand="bunx @frizzyondabeat/volt-fast@1 setup"
               />
             </div>
           </div>
@@ -162,7 +162,7 @@ export default function DocsPage() {
                     <div className="mt-2 flex items-center gap-[8px]">
                       <span className="text-[#b8f600]">❯</span>
                       <span className="text-[#e5e2e1]">
-                        pnpx @frizzyondabeat/volt-fast setup
+                        pnpx @frizzyondabeat/volt-fast@1 setup
                       </span>
                     </div>
                     <div className="mt-4 text-[#9cf0ff]">

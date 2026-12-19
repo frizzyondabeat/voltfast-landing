@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s | Voltfast',
   },
   description:
-    'Zero-config CLI that sets up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more. One command.',
+    'Zero-config CLI that sets up Tailwind CSS, ESLint, Prettier, git hooks, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
   keywords: [
     'Voltfast CLI',
     'zero-config CLI',
@@ -81,14 +81,14 @@ export const metadata: Metadata = {
     url: '/',
     title: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
     description:
-      'One command sets up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
+      'One command sets up Tailwind CSS, ESLint, Prettier, git hooks and shadcn/ui in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
     siteName: 'Voltfast',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Voltfast CLI — Zero-Config Setup for Next.js, Vite & More',
     description:
-      'One command sets up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
+      'One command sets up Tailwind CSS, ESLint, Prettier, git hooks and shadcn/ui in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
     creator: '@frizzyondabeat',
   },
   verification: {
@@ -108,7 +108,7 @@ const softwareAppJsonLd = {
     priceCurrency: 'USD',
   },
   description:
-    'One command sets up Tailwind CSS, ESLint, Prettier, shadcn/ui and tests in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
+    'One command sets up Tailwind CSS, ESLint, Prettier, git hooks and shadcn/ui in Next.js, Vite, Astro, Nuxt, SvelteKit, Angular and more.',
   url: APP_URL,
   downloadUrl: 'https://www.npmjs.com/package/@frizzyondabeat/volt-fast',
   installUrl: 'https://www.npmjs.com/package/@frizzyondabeat/volt-fast',
